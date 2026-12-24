@@ -55,12 +55,15 @@ function loadPlayersConfig() {
   };
 }
 
+const FeudEngine = require('./feud-engine');
+
 const GAME_PACKS = {
   'choque-generaciones': loadQuestionPack('questions-generaciones.json', 'trivia'),
-  'consenso-familiar': loadQuestionPack('questions-consenso.json', 'consensus')
+  'consenso-familiar': loadQuestionPack('questions-consenso.json', 'consensus'),
+  '100-mexicanos': loadQuestionPack('questions-100-mexicanos.json', 'feud')
 };
 
-const GAME_ORDER = ['choque-generaciones', 'consenso-familiar'];
+const GAME_ORDER = ['choque-generaciones', 'consenso-familiar', '100-mexicanos'];
 const PLAYERS_CONFIG = loadPlayersConfig();
 const FAMILY_MAP = new Map(PLAYERS_CONFIG.families.map((f) => [f.id, f]));
 const PRESET_USER_MAP = new Map(PLAYERS_CONFIG.users.map((u) => [u.id, u]));
@@ -776,6 +779,7 @@ function getTvState(room) {
     answeredCount: room.answers.size,
     connectedCount,
     question: currentQ ? getPublicQuestion(currentQ, room.currentIndex, activeQuestions.length, room) : null,
+    feud: room.phase === 'feud' ? FeudEngine.getPublicFeudState(room, FAMILY_MAP) : null,
     reveal: room.phase === 'reveal' ? room.lastReveal : null,
     roundWinner: room.lastRoundWinner,
     roundFamilyWinner: room.lastRoundFamilyWinner,
@@ -828,6 +832,7 @@ function getPlayerState(room, playerId) {
       rank: me ? me.rank : sorted.length
     },
     question: currentQ ? getPublicQuestion(currentQ, room.currentIndex, activeQuestions.length, room) : null,
+    feud: room.phase === 'feud' ? FeudEngine.getPublicFeudState(room, FAMILY_MAP) : null,
     myAnswer: myAnswer
       ? {
           optionIndex: myAnswer.optionIndex,
@@ -1432,13 +1437,16 @@ io.on('connection', (socket) => {
       room.gameId = pack.gameId;
       room.mode = pack.mode;
       room.questions = pack.questions.slice();
-      if (room.settings.questionLimit > pack.questions.length) {
+      if (pack.mode === 'feud') {
+        room.teamMode = 'families';
+        room.settings.questionLimit = Math.min(6, pack.questions.length);
+      } else if (room.settings.questionLimit > pack.questions.length) {
         room.settings.questionLimit = pack.questions.length;
       }
     }
 
     if (teamMode === 'individual' || teamMode === 'families') {
-      room.teamMode = teamMode;
+      room.teamMode = room.mode === 'feud' ? 'families' : teamMode;
     }
 
     if ([10, 12, 15].includes(Number(timerSeconds))) {
@@ -1447,7 +1455,7 @@ io.on('connection', (socket) => {
 
     if (questionLimit !== undefined) {
       const n = Number(questionLimit);
-      if (n >= 5 && n <= room.questions.length) {
+      if (n >= 4 && n <= room.questions.length) {
         room.settings.questionLimit = n;
       }
     }
@@ -1519,6 +1527,36 @@ io.on('connection', (socket) => {
   });
 
   // HOST starts the game (draws balanced non-repeating questions)
+  function launchFeudRound(room, roundIdx) {
+    const activeQuestions = getActiveQuestions(room);
+    if (roundIdx >= activeQuestions.length) {
+      clearRoomTimers(room);
+      room.phase = 'podium';
+      room.feud = null;
+      broadcastState(room);
+      return;
+    }
+    const board = activeQuestions[roundIdx];
+    if (board && board.id) {
+      if (!usedQuestionIdsByGame[room.gameId]) usedQuestionIdsByGame[room.gameId] = new Set();
+      usedQuestionIdsByGame[room.gameId].add(board.id);
+      saveUsedQuestions();
+    }
+    FeudEngine.startFeudRound(
+      room,
+      roundIdx,
+      activeQuestions.length,
+      FAMILY_MAP,
+      clearRoomTimers,
+      broadcastState,
+      (r, delayMs) => {
+        scheduleAutoAdvance(r, delayMs, () => {
+          launchFeudRound(r, roundIdx + 1);
+        });
+      }
+    );
+  }
+
   socket.on('host:start-game', () => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || room.hostSocketId !== socket.id) return;
@@ -1528,13 +1566,17 @@ io.on('connection', (socket) => {
       resetPlayerStatsForGame(player);
     }
 
+    room.feudTurnCursor = {};
+    room.feud = null;
     room.matchQuestions = drawBalancedNonRepeatingQuestions(room.gameId, room.settings.questionLimit);
-    if (room.mode === 'consensus') {
+    if (room.mode === 'consensus' || room.mode === 'feud') {
+      if (room.mode === 'feud') room.teamMode = 'families';
       room.phase = 'intro';
       room.currentIndex = -1;
       room.paused = false;
       scheduleAutoAdvance(room, 14000, () => {
-        startQuestion(room, 0);
+        if (room.mode === 'feud') launchFeudRound(room, 0);
+        else startQuestion(room, 0);
       });
       broadcastState(room);
     } else {
@@ -1542,11 +1584,73 @@ io.on('connection', (socket) => {
     }
   });
 
-  // HOST skips Consenso Familiar explainer video
+  // HOST skips explainer video
   socket.on('host:skip-intro', () => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || room.hostSocketId !== socket.id || room.phase !== 'intro') return;
-    startQuestion(room, 0);
+    if (room.mode === 'feud') launchFeudRound(room, 0);
+    else startQuestion(room, 0);
+  });
+
+  // 100 MEXICANOS: Player presses face-off buzzer
+  socket.on('player:feud-buzz', (_, callback) => {
+    const room = rooms.get(socket.data.roomCode);
+    const playerId = socket.data.playerId;
+    if (!room || !playerId || room.phase !== 'feud') {
+      if (typeof callback === 'function') callback({ ok: false });
+      return;
+    }
+    const ok = FeudEngine.handleFeudBuzz(
+      room,
+      playerId,
+      FAMILY_MAP,
+      clearRoomTimers,
+      broadcastState,
+      (r, delayMs) => scheduleAutoAdvance(r, delayMs, () => launchFeudRound(r, (r.feud ? r.feud.roundNumber : 1)))
+    );
+    if (typeof callback === 'function') callback({ ok });
+  });
+
+  // 100 MEXICANOS: Active player submits text answer
+  socket.on('player:feud-answer', ({ text } = {}, callback) => {
+    const room = rooms.get(socket.data.roomCode);
+    const playerId = socket.data.playerId;
+    if (!room || !playerId || room.phase !== 'feud') {
+      if (typeof callback === 'function') callback({ ok: false });
+      return;
+    }
+    const res = FeudEngine.handleFeudAnswer(
+      room,
+      playerId,
+      text,
+      FAMILY_MAP,
+      clearRoomTimers,
+      broadcastState,
+      (r, delayMs) => scheduleAutoAdvance(r, delayMs, () => launchFeudRound(r, (r.feud ? r.feud.roundNumber : 1)))
+    );
+    if (typeof callback === 'function') callback(res);
+  });
+
+  // 100 MEXICANOS: Host manually reveals/validates a slot on TV
+  socket.on('host:feud-reveal-slot', ({ index, awardToActive = true } = {}) => {
+    const room = rooms.get(socket.data.roomCode);
+    if (!room || room.hostSocketId !== socket.id || room.phase !== 'feud') return;
+    FeudEngine.handleHostRevealSlot(
+      room,
+      Number(index),
+      Boolean(awardToActive),
+      FAMILY_MAP,
+      clearRoomTimers,
+      broadcastState,
+      (r, delayMs) => scheduleAutoAdvance(r, delayMs, () => launchFeudRound(r, (r.feud ? r.feud.roundNumber : 1)))
+    );
+  });
+
+  // 100 MEXICANOS: Host advances to next round immediately
+  socket.on('host:feud-next-round', () => {
+    const room = rooms.get(socket.data.roomCode);
+    if (!room || room.hostSocketId !== socket.id || room.phase !== 'feud' || !room.feud) return;
+    launchFeudRound(room, room.feud.roundNumber);
   });
 
   // HOST pauses or resumes the active timer (intro, get_ready, question, reveal, or leaderboard)
@@ -1564,7 +1668,8 @@ io.on('connection', (socket) => {
       room.paused = false;
       if (room.phase === 'intro') {
         scheduleAutoAdvance(room, room.remainingMsWhenPaused, () => {
-          startQuestion(room, 0);
+          if (room.mode === 'feud') launchFeudRound(room, 0);
+          else startQuestion(room, 0);
         });
       } else if (room.phase === 'get_ready') {
         scheduleAutoAdvance(room, room.remainingMsWhenPaused, () => {

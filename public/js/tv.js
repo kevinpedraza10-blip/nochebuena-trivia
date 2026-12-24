@@ -7,6 +7,7 @@
     lobby: document.getElementById('screenLobby'),
     intro: document.getElementById('screenIntro'),
     get_ready: document.getElementById('screenGetReady'),
+    feud: document.getElementById('screenFeud'),
     question: document.getElementById('screenQuestion'),
     leaderboard: document.getElementById('screenLeaderboard'),
     podium: document.getElementById('screenPodium')
@@ -43,6 +44,21 @@
     introTimelineFill: document.getElementById('introTimelineFill'),
     introPauseBtn: document.getElementById('introPauseBtn'),
     skipIntroBtn: document.getElementById('skipIntroBtn'),
+    feudRoundPill: document.getElementById('feudRoundPill'),
+    feudCatPill: document.getElementById('feudCatPill'),
+    feudDoubleBadge: document.getElementById('feudDoubleBadge'),
+    feudPotNum: document.getElementById('feudPotNum'),
+    feudStrikesRow: document.getElementById('feudStrikesRow'),
+    feudTimerBadge: document.getElementById('feudTimerBadge'),
+    feudQuestionBanner: document.getElementById('feudQuestionBanner'),
+    feudSlotsList: document.getElementById('feudSlotsList'),
+    feudEventToast: document.getElementById('feudEventToast'),
+    feudTurnCard: document.getElementById('feudTurnCard'),
+    feudFamiliesMini: document.getElementById('feudFamiliesMini'),
+    feudBackSetupBtn: document.getElementById('feudBackSetupBtn'),
+    feudHostHint: document.getElementById('feudHostHint'),
+    feudNextRoundBtn: document.getElementById('feudNextRoundBtn'),
+    feudStrikeFlash: document.getElementById('feudStrikeFlash'),
 
     setupGameCards: document.getElementById('setupGameCards'),
     setupModeCards: document.getElementById('setupModeCards'),
@@ -200,8 +216,9 @@
     els.setupGameCards.innerHTML = games
       .map((g) => {
         const isActive = g.gameId === s.gameId;
-        const iconHtml = icons ? icons.get(g.mode === 'consensus' ? 'reindeer' : 'gift', 44) : '';
-        const shortSub = g.mode === 'consensus' ? 'Votación en grupo' : 'Duelo entre edades';
+        const iconName = g.mode === 'feud' ? 'trophy' : g.mode === 'consensus' ? 'reindeer' : 'gift';
+        const iconHtml = icons ? icons.get(iconName, 40) : '';
+        const shortSub = g.mode === 'feud' ? 'Solo por familias · ¡Con robo!' : g.mode === 'consensus' ? 'Votación en lista' : 'Duelo entre edades';
         const deckInfo = `${g.remainingCount} de ${g.questionCount} sin repetir`;
         return `
           <button type="button" class="dyn-card ${isActive ? 'active' : ''}" data-setup-game="${escapeHtml(g.gameId)}" role="radio" aria-checked="${isActive}">
@@ -222,9 +239,14 @@
       els.resetDeckBtn.hidden = !(activeGame && activeGame.playedCount > 0);
     }
 
+    const isFeud = s.mode === 'feud';
     els.setupModeCards.querySelectorAll('[data-team-mode]').forEach((btn) => {
+      const isInd = btn.dataset.teamMode === 'individual';
+      const locked = isFeud && isInd;
       const active = btn.dataset.teamMode === s.teamMode;
       btn.classList.toggle('active', active);
+      btn.classList.toggle('is-locked', locked);
+      btn.disabled = locked;
       btn.setAttribute('aria-checked', String(active));
     });
 
@@ -244,7 +266,7 @@
     els.lobbyRoomCode.textContent = s.code;
     refreshQr(s.code);
 
-    const gameIcon = icons.get(s.mode === 'consensus' ? 'reindeer' : 'gift', 18);
+    const gameIcon = icons.get(s.mode === 'feud' ? 'trophy' : s.mode === 'consensus' ? 'reindeer' : 'gift', 18);
     els.lobbyGameBadge.innerHTML = `${gameIcon} ${escapeHtml(s.gameTitle)}`;
     els.lobbyTeamBadge.innerHTML = s.teamMode === 'families' ? `${icons.get('santa', 16)} Por familias` : `${icons.get('stocking', 16)} Todos contra todos`;
     els.lobbyTitle.textContent = 'Escojan su usuario en el celular';
@@ -764,6 +786,30 @@
   let lastIntroSceneIdx = -1;
 
   function getIntroScenes() {
+    if (state && state.mode === 'feud') {
+      return [
+        {
+          headline: '¡Bienvenidos a 100 Mexicanos Dijeron!',
+          subtitle: 'Duelo navideño por familias: adivinen las 5 respuestas más populares de nuestra encuesta mexicana.',
+          visual: () => `<div style="display:flex;align-items:center;gap:18px;">${icons ? icons.get('trophy', 74) : ''}${icons ? icons.get('santa', 74) : ''}${icons ? icons.get('star', 74) : ''}</div>`
+        },
+        {
+          headline: '1. Duelo al botón (Face-Off)',
+          subtitle: 'Al iniciar cada ronda, un integrante de cada familia presiona ¡YO LA SÉ! en su celular. Quien dé la respuesta más alta gana el tablero.',
+          visual: () => `<div class="intro-x2-pill" style="background:linear-gradient(135deg,#b71c3a,#8b132b);color:#fff7e8;border:3px solid #ffd65a;">¡YO LA SÉ!</div>`
+        },
+        {
+          headline: '2. Turnos por integrante y 3 Strikes',
+          subtitle: 'Los miembros de la familia ganadora responden por turno en su celular. Cada error suma un Strike rojo (✕ ✕ ✕).',
+          visual: () => `<div style="display:flex;gap:16px;font-size:3.2rem;font-weight:900;color:#ff2a4b;text-shadow:0 0 24px rgba(183,28,58,0.8);"><span>✕</span><span>✕</span><span>✕</span></div>`
+        },
+        {
+          headline: '3. ¡ROBO DE PUNTOS!',
+          subtitle: 'Si juntan 3 Strikes, la familia rival tiene 1 oportunidad para acertar una casilla y robarse TODA la bolsa. ¡Ronda final al doble!',
+          visual: () => `<div class="intro-x2-pill">★ ROBO DE BOLSA ★</div>`
+        }
+      ];
+    }
     return [
       {
         headline: '¡Cómo se juega Consenso Familiar!',
@@ -796,6 +842,159 @@
         visual: () => `<div class="intro-x2-pill">★ COMODÍN x2 ★</div>`
       }
     ];
+  }
+
+  let lastFeudEventTs = 0;
+  let lastFeudStrikeTs = 0;
+  let lastFeudQuestionId = null;
+
+  function triggerFeudStrikeFlash() {
+    if (!els.feudStrikeFlash) return;
+    els.feudStrikeFlash.hidden = false;
+    els.feudStrikeFlash.style.animation = 'none';
+    void els.feudStrikeFlash.offsetWidth;
+    els.feudStrikeFlash.style.animation = '';
+    setTimeout(() => {
+      if (els.feudStrikeFlash) els.feudStrikeFlash.hidden = true;
+    }, 1050);
+  }
+
+  function renderFeud(s) {
+    showScreen('feud');
+    const f = s.feud;
+    if (!f) return;
+
+    els.headerModeChip.hidden = false;
+    els.headerModeChip.innerHTML = `${icons ? icons.get('santa', 16) : ''} Por familias`;
+    els.headerProgressChip.hidden = false;
+    els.headerProgressChip.textContent = `Ronda ${f.roundNumber} de ${f.totalRounds}`;
+
+    if (els.feudRoundPill) els.feudRoundPill.textContent = `Ronda ${f.roundNumber} de ${f.totalRounds}`;
+    if (els.feudCatPill) els.feudCatPill.textContent = f.category || 'Encuesta';
+    if (els.feudDoubleBadge) els.feudDoubleBadge.hidden = f.multiplier <= 1;
+    if (els.feudPotNum) els.feudPotNum.textContent = String(f.pot * f.multiplier);
+    if (els.feudQuestionBanner) els.feudQuestionBanner.textContent = f.question;
+
+    // Narrate new survey question in es-MX
+    if (f.question && lastFeudQuestionId !== `${f.roundNumber}:${f.question}`) {
+      lastFeudQuestionId = `${f.roundNumber}:${f.question}`;
+      speakQuestionEsMx(f.question);
+    }
+
+    // Strikes row
+    if (els.feudStrikesRow) {
+      els.feudStrikesRow.querySelectorAll('.feud-strike-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i < (f.strikes || 0));
+      });
+    }
+
+    // Play sound effects & giant red X on new events
+    if (f.lastStrikeAt && f.lastStrikeAt !== lastFeudStrikeTs) {
+      lastFeudStrikeTs = f.lastStrikeAt;
+      if (sound && sound.playStrike) sound.playStrike();
+      triggerFeudStrikeFlash();
+    }
+    if (f.lastEvent && f.lastEvent.ts && f.lastEvent.ts !== lastFeudEventTs) {
+      lastFeudEventTs = f.lastEvent.ts;
+      if (f.lastEvent.type === 'hit' && sound && sound.playFeudHit) sound.playFeudHit();
+      else if (f.lastEvent.type === 'buzz' && sound && sound.playBuzz) sound.playBuzz();
+      else if ((f.lastEvent.type === 'steal_win' || f.lastEvent.type === 'board_clear') && sound && sound.playApplause) {
+        sound.playApplause(2.8);
+      }
+    }
+
+    // 5 Survey Slots
+    if (els.feudSlotsList) {
+      els.feudSlotsList.innerHTML = (f.answers || [])
+        .map((a) => {
+          const rev = Boolean(a.revealed);
+          return `
+            <button type="button" class="feud-slot ${rev ? 'is-revealed' : ''}" data-feud-slot="${a.index}" ${rev ? 'disabled' : ''}>
+              <span class="feud-slot-rank">${a.index + 1}</span>
+              <span class="feud-slot-text">${rev ? escapeHtml(a.text) : 'Respuesta oculta'}</span>
+              <span class="feud-slot-pts">${rev ? a.points : '?'}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // Event Toast
+    if (els.feudEventToast) {
+      if (f.lastEvent && f.lastEvent.text) {
+        els.feudEventToast.hidden = false;
+        els.feudEventToast.className = `feud-event-toast ${f.lastEvent.type === 'miss' || f.lastEvent.type === 'steal_fail' ? 'is-miss' : ''}`;
+        els.feudEventToast.textContent = f.lastEvent.text;
+      } else {
+        els.feudEventToast.hidden = true;
+      }
+    }
+
+    // Turn Spotlight Card
+    if (els.feudTurnCard) {
+      const isSteal = f.subPhase === 'steal_turn';
+      els.feudTurnCard.className = `feud-turn-card ${isSteal ? 'is-steal' : ''}`;
+
+      if (f.subPhase === 'faceoff_buzz') {
+        const chips = (f.faceoffPlayers || [])
+          .map(
+            (fp) => `
+            <div class="feud-faceoff-chip">
+              <img src="${escapeHtml(fp.photoUrl)}" alt="${escapeHtml(fp.playerName)}" />
+              <span>${escapeHtml(fp.playerName.split(' ')[0])}</span>
+              <small style="color:#ffd65a;">${escapeHtml(fp.familyName)}</small>
+            </div>`
+          )
+          .join('');
+        els.feudTurnCard.innerHTML = `
+          <span class="feud-turn-badge">Duelo al Botón</span>
+          <div class="feud-turn-name">¡Presionen ¡YO LA SÉ!!</div>
+          <div class="feud-turn-sub">El primero en tocar el botón en su celular responde</div>
+          <div class="feud-faceoff-avatars">${chips}</div>
+        `;
+      } else if (f.subPhase === 'round_end') {
+        els.feudTurnCard.innerHTML = `
+          <span class="feud-turn-badge">${icons ? icons.get('trophy', 15) : ''} Ganador de la Ronda</span>
+          <div class="feud-turn-name">${escapeHtml(f.winnerFamilyName || 'Familia ganadora')}</div>
+          <div class="feud-turn-sub">+${(f.finalAward || 0).toLocaleString('es-MX')} puntos a su marcador</div>
+        `;
+      } else if (f.activePlayer) {
+        const badgeText =
+          f.subPhase === 'faceoff_answer'
+            ? 'Responde en Duelo'
+            : f.subPhase === 'steal_turn'
+              ? '¡OPORTUNIDAD DE ROBO!'
+              : 'Turno en el Tablero';
+        els.feudTurnCard.innerHTML = `
+          <span class="feud-turn-badge">${badgeText}</span>
+          <img class="feud-turn-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
+          <div class="feud-turn-name">${escapeHtml(f.activePlayer.name)}</div>
+          <div class="feud-turn-sub">${escapeHtml(f.activeFamilyName || '')} · Escribe tu respuesta en el celular</div>
+        `;
+      }
+    }
+
+    // Mini Family Standings
+    if (els.feudFamiliesMini) {
+      els.feudFamiliesMini.innerHTML = (s.familyStandings || [])
+        .map((fam) => {
+          const isCtrl = fam.familyId === f.controllingFamilyId || fam.familyId === f.activeFamilyId;
+          return `
+            <div class="feud-fam-row ${isCtrl ? 'is-controlling' : ''}">
+              <span>${escapeHtml(fam.name)}</span>
+              <strong style="color:#ffd65a;">${fam.avgScore.toLocaleString('es-MX')} pts</strong>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    if (els.feudNextRoundBtn) {
+      els.feudNextRoundBtn.hidden = f.subPhase !== 'round_end';
+      els.feudNextRoundBtn.textContent = f.roundNumber >= f.totalRounds ? 'Ver Podio Final →' : 'Siguiente ronda →';
+    }
+
+    updateTimerVisual();
   }
 
   function renderIntroScene(idx) {
@@ -874,6 +1073,26 @@
       }
       const sceneIdx = Math.min(3, Math.floor(elapsedMs / 3500));
       renderIntroScene(sceneIdx);
+      return;
+    }
+
+    if (state.phase === 'feud' && state.feud && els.feudTimerBadge) {
+      const f = state.feud;
+      if (f.subPhase === 'faceoff_buzz') {
+        els.feudTimerBadge.textContent = 'BOTÓN';
+        els.feudTimerBadge.className = 'timer-badge';
+      } else if (f.turnEndsAt) {
+        const remMs = Math.max(0, f.turnEndsAt - (Date.now() + serverOffsetMs));
+        const sec = Math.ceil(remMs / 1000);
+        els.feudTimerBadge.textContent = f.subPhase === 'round_end' ? `${sec}s` : String(sec);
+        els.feudTimerBadge.className = f.subPhase !== 'round_end' && sec <= 5 ? 'timer-badge danger is-urgent' : 'timer-badge';
+        if (f.subPhase !== 'round_end' && sec > 0 && sec !== lastTickSecond) {
+          lastTickSecond = sec;
+          if (sound) sound.playTick(sec <= 5, sec);
+        }
+      } else {
+        els.feudTimerBadge.textContent = '--';
+      }
       return;
     }
 
@@ -1002,6 +1221,8 @@
       renderLobby(state);
     } else if (state.phase === 'intro') {
       renderIntro(state);
+    } else if (state.phase === 'feud') {
+      renderFeud(state);
     } else if (state.phase === 'get_ready') {
       renderGetReady(state);
     } else if (state.phase === 'question' || state.phase === 'reveal') {
@@ -1351,6 +1572,25 @@
   if (els.introPauseBtn) {
     els.introPauseBtn.addEventListener('click', () => {
       socket.emit('host:toggle-pause');
+    });
+  }
+
+  if (els.feudSlotsList) {
+    els.feudSlotsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-feud-slot]');
+      if (!btn || btn.disabled) return;
+      socket.emit('host:feud-reveal-slot', { index: Number(btn.dataset.feudSlot), awardToActive: true });
+    });
+  }
+  if (els.feudNextRoundBtn) {
+    els.feudNextRoundBtn.addEventListener('click', () => {
+      socket.emit('host:feud-next-round');
+    });
+  }
+  if (els.feudBackSetupBtn) {
+    els.feudBackSetupBtn.addEventListener('click', () => {
+      stopNarrator();
+      socket.emit('host:back-to-setup');
     });
   }
 

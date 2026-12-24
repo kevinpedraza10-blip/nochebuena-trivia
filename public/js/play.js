@@ -14,7 +14,8 @@
     locked: document.getElementById('screenLocked'),
     result: document.getElementById('screenResult'),
     standings: document.getElementById('screenStandings'),
-    final: document.getElementById('screenFinal')
+    final: document.getElementById('screenFinal'),
+    feud: document.getElementById('screenFeud')
   };
 
   const els = {
@@ -25,9 +26,15 @@
     connStatusPill: document.getElementById('connStatusPill'),
     connStatusText: document.getElementById('connStatusText'),
     largeTextToggleBtn: document.getElementById('largeTextToggleBtn'),
+    phoneIntroTitle: document.getElementById('phoneIntroTitle'),
+    phoneIntroRules: document.getElementById('phoneIntroRules'),
     phoneIntroTimer: document.getElementById('phoneIntroTimer'),
     phoneGetReadyMeta: document.getElementById('phoneGetReadyMeta'),
     phoneGetReadyNum: document.getElementById('phoneGetReadyNum'),
+    phoneFeudMeta: document.getElementById('phoneFeudMeta'),
+    phoneFeudTimer: document.getElementById('phoneFeudTimer'),
+    phoneFeudQuestion: document.getElementById('phoneFeudQuestion'),
+    phoneFeudStage: document.getElementById('phoneFeudStage'),
 
     roomCodeForm: document.getElementById('roomCodeForm'),
     roomCodeInput: document.getElementById('roomCodeInput'),
@@ -108,6 +115,7 @@
   let serverOffsetMs = 0;
   let armedDouble = false;
   let lastQuestionId = null;
+  let lastFeudTurnKey = null;
   let urgentVibratedForQ = null;
 
   const STORAGE_KEY = 'nochebuena_player_session_v2';
@@ -168,7 +176,8 @@
     currentRoster = roster;
     currentRoomCode = roster.roomCode;
 
-    const gameIcon = hIcons ? hIcons.get(roster.mode === 'consensus' ? 'reindeer' : 'gift', 16) : '';
+    const gameIconName = roster.mode === 'feud' ? 'trophy' : roster.mode === 'consensus' ? 'reindeer' : 'gift';
+    const gameIcon = hIcons ? hIcons.get(gameIconName, 16) : '';
     els.pickerGamePill.innerHTML = `${gameIcon} ${escapeHtml(roster.gameTitle)}`;
     els.pickerModePill.innerHTML = roster.teamMode === 'families' ? `${hIcons.get('santa', 16)} Por familias` : `${hIcons.get('stocking', 16)} Todos contra todos`;
 
@@ -387,6 +396,173 @@
     showScreen('result');
   }
 
+  function buildFeudReactionsHtml(label) {
+    const ic = (name) => (hIcons ? hIcons.get(name, 22) : '');
+    return `
+      <div class="reaction-wrap" style="margin-top: 10px;">
+        <div class="reaction-label">${escapeHtml(label)}</div>
+        <div class="reaction-bar" data-reaction-bar>
+          <button type="button" class="reaction-btn" data-react="trophy"><span>${ic('trophy')}</span><span>¡Bravo!</span></button>
+          <button type="button" class="reaction-btn" data-react="crown"><span>${ic('crown')}</span><span>¡Crack!</span></button>
+          <button type="button" class="reaction-btn" data-react="fire"><span>${ic('fire')}</span><span>¡Fuego!</span></button>
+          <button type="button" class="reaction-btn" data-react="star"><span>${ic('star')}</span><span>¡Wow!</span></button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFeudScreen(s) {
+    const f = s.feud;
+    if (!f || !els.phoneFeudStage) return;
+
+    const potTotal = (f.pot || 0) * (f.multiplier || 1);
+    const multTag = f.multiplier > 1 ? ` · ×${f.multiplier}` : '';
+    if (els.phoneFeudMeta) {
+      els.phoneFeudMeta.textContent = `Ronda ${f.roundNumber}/${f.totalRounds}${multTag} · Bolsa: ${potTotal} pts · Strikes: ${f.strikes}/3`;
+    }
+    if (els.phoneFeudQuestion) {
+      els.phoneFeudQuestion.textContent = f.question || '';
+    }
+
+    const isMyTurnToAnswer =
+      ['faceoff_answer', 'play_turn', 'steal_turn'].includes(f.subPhase) &&
+      f.activePlayer &&
+      f.activePlayer.id === s.player.id;
+
+    const isMyFaceoffBuzz =
+      f.subPhase === 'faceoff_buzz' &&
+      Array.isArray(f.faceoffPlayers) &&
+      f.faceoffPlayers.some((fp) => fp.playerId === s.player.id);
+
+    const turnKey = `${f.roundNumber}:${f.subPhase}:${f.activePlayer ? f.activePlayer.id : 'none'}:${f.turnEndsAt || 0}:${f.strikes}:${f.pot}`;
+
+    if (isMyTurnToAnswer) {
+      // Never wipe the input while the active player is typing during the exact same turn
+      const inputTurnKey = `input:${f.roundNumber}:${f.subPhase}:${f.activePlayer.id}:${f.turnEndsAt || 0}`;
+      if (lastFeudTurnKey !== inputTurnKey) {
+        lastFeudTurnKey = inputTurnKey;
+        const isSteal = f.subPhase === 'steal_turn';
+        const isFaceoff = f.subPhase === 'faceoff_answer';
+        const badgeText = isSteal
+          ? '¡ROBO DE PUNTOS! · 1 sola oportunidad'
+          : isFaceoff
+            ? '¡GANASTE EL BOTÓN! · Responde ahora'
+            : `¡ES TU TURNO! · ${f.activeFamilyName || ''}`;
+        const subHint = isSteal
+          ? `Si aciertas una respuesta oculta, tu familia se roba los ${potTotal} pts.`
+          : 'Escribe tu respuesta (no importan acentos ni mayúsculas):';
+
+        els.phoneFeudStage.innerHTML = `
+          <div class="feud-answer-card ${isSteal ? 'is-steal' : ''}">
+            <div class="feud-turn-badge">${escapeHtml(badgeText)}</div>
+            <p class="status-desc" style="margin: 0; font-size: 0.9rem;">${escapeHtml(subHint)}</p>
+            <form id="feudAnswerForm" class="feud-answer-form" autocomplete="off">
+              <input
+                type="text"
+                id="feudAnswerInput"
+                class="feud-answer-input"
+                placeholder="Escribe tu respuesta…"
+                maxlength="60"
+                autocomplete="off"
+                autocorrect="off"
+                required
+              />
+              <button type="submit" id="feudAnswerSubmitBtn" class="btn-join btn-gold-cta">
+                Enviar respuesta →
+              </button>
+            </form>
+          </div>
+        `;
+        if (navigator.vibrate) {
+          try { navigator.vibrate([60, 40, 60]); } catch (e) {}
+        }
+        const inp = document.getElementById('feudAnswerInput');
+        if (inp) {
+          setTimeout(() => {
+            try { inp.focus(); } catch (e) {}
+          }, 80);
+        }
+      }
+      updatePhoneTimer();
+      showScreen('feud');
+      return;
+    }
+
+    if (lastFeudTurnKey === turnKey) {
+      updatePhoneTimer();
+      showScreen('feud');
+      return;
+    }
+    lastFeudTurnKey = turnKey;
+
+    if (f.subPhase === 'faceoff_buzz') {
+      if (isMyFaceoffBuzz) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate([50, 30, 50]); } catch (e) {}
+        }
+        els.phoneFeudStage.innerHTML = `
+          <div class="feud-buzz-wrap">
+            <div class="feud-turn-badge">¡DUELO AL BOTÓN! · Representas a tu familia</div>
+            <button type="button" class="feud-buzz-btn" id="feudBuzzBtn">¡YO LA SÉ!</button>
+            <p class="status-desc" style="margin: 0;">Toca el botón primero para responder y ganar el control del tablero.</p>
+          </div>
+        `;
+      } else {
+        const repsText = (f.faceoffPlayers || [])
+          .map((fp) => `${fp.playerName} (${fp.familyName})`)
+          .join(' vs ');
+        els.phoneFeudStage.innerHTML = `
+          <div class="status-card">
+            <div class="rank-highlight">Duelo al botón en la TV</div>
+            <h2 class="status-title">¡Échale porras a tu familia!</h2>
+            <p class="status-desc">${escapeHtml(repsText || 'Los representantes están listos en el botón.')}</p>
+            ${buildFeudReactionsHtml('Anima en la TV')}
+          </div>
+        `;
+      }
+    } else if (f.subPhase === 'round_end') {
+      const award = f.finalAward || potTotal;
+      const winText = f.winnerFamilyName
+        ? `¡${f.winnerFamilyName} ganó +${award.toLocaleString('es-MX')} pts!`
+        : 'Ronda terminada';
+      els.phoneFeudStage.innerHTML = `
+        <div class="status-card">
+          <div class="status-big-emoji">${hIcons ? hIcons.get('trophy', 48) : ''}</div>
+          <h2 class="status-title">${escapeHtml(winText)}</h2>
+          <p class="status-desc">Mira las respuestas faltantes en la TV · Ya viene la siguiente ronda.</p>
+          ${buildFeudReactionsHtml('¡Celebra en la TV!')}
+        </div>
+      `;
+    } else if (f.activePlayer) {
+      const isSteal = f.subPhase === 'steal_turn';
+      const titleLine = isSteal
+        ? `¡Robo en curso! Responde ${f.activePlayer.name}`
+        : `Turno de ${f.activePlayer.name}`;
+      const famLine = f.activeFamilyName ? `Equipo: ${f.activeFamilyName}` : '';
+      const lastEvt = f.lastEvent && f.lastEvent.text ? `<div class="rank-highlight">${escapeHtml(f.lastEvent.text)}</div>` : '';
+      els.phoneFeudStage.innerHTML = `
+        <div class="status-card">
+          <img class="wait-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
+          <h2 class="status-title">${escapeHtml(titleLine)}</h2>
+          ${famLine ? `<p class="status-desc" style="margin: 0;">${escapeHtml(famLine)}</p>` : ''}
+          ${lastEvt}
+          ${buildFeudReactionsHtml('Reacciona en la TV')}
+        </div>
+      `;
+    } else {
+      els.phoneFeudStage.innerHTML = `
+        <div class="status-card">
+          <h2 class="status-title">¡Mira el tablero en la TV!</h2>
+          <p class="status-desc">Prepárate para tu turno…</p>
+          ${buildFeudReactionsHtml('Reacciona en la TV')}
+        </div>
+      `;
+    }
+
+    updatePhoneTimer();
+    showScreen('feud');
+  }
+
   function renderState(s) {
     state = s;
     serverOffsetMs = s.serverNow - Date.now();
@@ -399,8 +575,10 @@
     if (s.phase === 'setup' || s.phase === 'lobby') {
       armedDouble = false;
       lastQuestionId = null;
+      lastFeudTurnKey = null;
       hidePresetFamilyConfirm();
-      const icon = hIcons ? hIcons.get(s.mode === 'consensus' ? 'reindeer' : 'gift', 16) : '';
+      const waitIconName = s.mode === 'feud' ? 'trophy' : s.mode === 'consensus' ? 'reindeer' : 'gift';
+      const icon = hIcons ? hIcons.get(waitIconName, 16) : '';
       els.waitGamePill.innerHTML = `${icon} ${escapeHtml(s.gameTitle)}`;
       els.waitModePill.innerHTML =
         s.teamMode === 'families' ? `${hIcons.get('santa', 16)} ${escapeHtml(s.player.familyName)}` : `${hIcons.get('stocking', 16)} Todos contra todos`;
@@ -417,20 +595,49 @@
           els.waitFamilySelect.value = s.player.familyId || 'invitados';
         }
       }
-      els.waitDesc.textContent =
-        s.phase === 'setup'
-          ? 'El anfitrión está terminando de configurar la dinámica en la TV. ¡En un momento empezamos!'
-          : 'Busca tu foto en la TV. Tendrás 4 botones grandes y 2 Comodines x2 para usar durante el juego.';
+      if (s.phase === 'setup') {
+        els.waitDesc.textContent =
+          'El anfitrión está terminando de configurar la dinámica en la TV. ¡En un momento empezamos!';
+      } else if (s.mode === 'feud') {
+        els.waitDesc.textContent =
+          'Busca tu foto en la TV. En 100 Mexicanos Dijeron jugarán por familias: duelo al botón, turnos rotativos y robo de puntos.';
+      } else {
+        els.waitDesc.textContent =
+          'Busca tu foto en la TV. Tendrás 4 botones grandes y 2 Comodines x2 para usar durante el juego.';
+      }
       showScreen('waiting');
       return;
     }
 
     if (s.phase === 'intro') {
       armedDouble = false;
+      lastFeudTurnKey = null;
       urgentVibratedForQ = null;
       if (screens.pad) screens.pad.classList.remove('is-urgent-pad');
+      if (els.phoneIntroTitle && els.phoneIntroRules) {
+        if (s.mode === 'feud') {
+          els.phoneIntroTitle.textContent = '¿Cómo se juega 100 Mexicanos Dijeron?';
+          els.phoneIntroRules.innerHTML =
+            '1. <strong>Duelo al botón:</strong> 1 integrante por familia toca <em>¡YO LA SÉ!</em> para ganar el control.<br />' +
+            '2. <strong>Por turnos:</strong> cada miembro de la familia responde en su celular; <strong>3 Strikes (✕✕✕)</strong> dan oportunidad de robo.<br />' +
+            '3. <strong>Robo y Ronda Final:</strong> la familia rival puede robar toda la Bolsa con 1 acierto. ¡La última ronda vale al doble!';
+        } else {
+          els.phoneIntroTitle.textContent = '¿Cómo se juega Consenso Familiar?';
+          els.phoneIntroRules.innerHTML =
+            '1. En cada pregunta elige a un <strong>integrante de la familia</strong> de la lista.<br />' +
+            '2. <strong>Gana la mayoría:</strong> entre más coincidan contigo, ¡más puntos sumas!<br />' +
+            '3. Usa tus <strong>2 Comodines x2</strong> cuando estés seguro de quién ganará.';
+        }
+      }
       updatePhoneTimer();
       showScreen('intro');
+      return;
+    }
+
+    if (s.phase === 'feud' && s.feud) {
+      armedDouble = false;
+      if (screens.pad) screens.pad.classList.remove('is-urgent-pad');
+      renderFeudScreen(s);
       return;
     }
 
@@ -541,6 +748,7 @@
     }
 
     if (s.phase === 'podium') {
+      lastFeudTurnKey = null;
       if (screens.pad) screens.pad.classList.remove('is-urgent-pad');
       const r = s.teamMode === 'families' && s.player.familyRank ? s.player.familyRank : s.player.rank;
       els.finalEmoji.innerHTML = hIcons.get(r === 1 ? 'trophy' : r === 2 ? 'medal2' : r === 3 ? 'medal3' : 'tree', 56);
@@ -560,6 +768,30 @@
         const sec = Math.max(0, Math.ceil((state.phaseEndsAt - (Date.now() + serverOffsetMs)) / 1000));
         els.phoneIntroTimer.textContent = `Iniciando en ${sec}s…`;
       }
+      return;
+    }
+
+    if (state.phase === 'feud' && state.feud && els.phoneFeudTimer) {
+      const f = state.feud;
+      if (state.paused) {
+        els.phoneFeudTimer.textContent = 'PAUSA';
+        els.phoneFeudTimer.className = 'phone-timer';
+        return;
+      }
+      if (f.subPhase === 'faceoff_buzz') {
+        els.phoneFeudTimer.textContent = 'BOTÓN';
+        els.phoneFeudTimer.className = 'phone-timer danger';
+        return;
+      }
+      if (f.subPhase === 'round_end' || !f.turnEndsAt) {
+        els.phoneFeudTimer.textContent = 'FIN';
+        els.phoneFeudTimer.className = 'phone-timer';
+        return;
+      }
+      const approxNow = Date.now() + serverOffsetMs;
+      const sec = Math.max(0, Math.ceil((f.turnEndsAt - approxNow) / 1000));
+      els.phoneFeudTimer.textContent = `${sec}s`;
+      els.phoneFeudTimer.className = sec <= 5 && sec > 0 ? 'phone-timer danger is-urgent' : 'phone-timer';
       return;
     }
 
@@ -790,6 +1022,48 @@
           }
         } else {
           armedDouble = false;
+        }
+      });
+    });
+  }
+
+  // 100 Mexicanos Dijeron: Face-Off Buzzer & Answer Form
+  if (els.phoneFeudStage) {
+    els.phoneFeudStage.addEventListener('click', (e) => {
+      const buzzBtn = e.target.closest('#feudBuzzBtn');
+      if (!buzzBtn || buzzBtn.disabled) return;
+      buzzBtn.disabled = true;
+      buzzBtn.textContent = '¡ENVIADO!';
+      if (navigator.vibrate) {
+        try { navigator.vibrate(45); } catch (err) {}
+      }
+      socket.emit('player:feud-buzz');
+    });
+
+    els.phoneFeudStage.addEventListener('submit', (e) => {
+      const form = e.target.closest('#feudAnswerForm');
+      if (!form) return;
+      e.preventDefault();
+      const input = form.querySelector('#feudAnswerInput');
+      const submitBtn = form.querySelector('#feudAnswerSubmitBtn');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+
+      if (input) input.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Revisando…';
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate(30); } catch (err) {}
+      }
+      socket.emit('player:feud-answer', { text }, (resp) => {
+        if (!resp || !resp.ok) {
+          if (input) input.disabled = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar respuesta →';
+          }
         }
       });
     });

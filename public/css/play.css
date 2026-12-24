@@ -1126,3 +1126,99 @@ body.is-large-text .status-desc {
 body.is-large-text .family-vote-item-name {
   font-size: 1.18rem !important;
 }
+
+/* ===== 100 MEXICANOS DIJERON MOBILE CONTROLLER ===== */
+.feud-phone-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.feud-phone-q {
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+  justify-content: center;
+}
+
+.feud-phone-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.feud-buzz-btn {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 6px solid #ffd65a;
+  background: radial-gradient(circle at 30% 25%, #e62e4f, #b71c3a 65%, #7b0f24);
+  color: #fff7e8;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 0 12px rgba(255, 214, 90, 0.22), 0 22px 44px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  animation: phonePulse 0.9s ease-in-out infinite;
+}
+
+.feud-buzz-btn:active {
+  transform: scale(0.92);
+}
+
+.feud-answer-card {
+  width: 100%;
+  background: #fff7e8;
+  color: #094530;
+  border: 3px solid #ffd65a;
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+.feud-answer-card.is-steal {
+  border-color: #b71c3a;
+  box-shadow: 0 0 0 4px rgba(183, 28, 58, 0.28), 0 16px 34px rgba(0, 0, 0, 0.3);
+}
+
+.feud-turn-pill {
+  align-self: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #0f6a4a;
+  color: #ffd65a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.feud-answer-card.is-steal .feud-turn-pill {
+  background: #b71c3a;
+  color: #fff7e8;
+}
+
+.feud-answer-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2.5px solid #0f6a4a;
+  background: #ffffff;
+  color: #094530;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.feud-answer-input:focus {
+  outline: none;
+  border-color: #b71c3a;
+  box-shadow: 0 0 0 3px rgba(183, 28, 58, 0.18);
+}

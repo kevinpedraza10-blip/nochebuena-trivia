@@ -1,0 +1,1494 @@
+{
+  "gameId": "100-mexicanos",
+  "mode": "feud",
+  "title": "100 Mexicanos Dijeron",
+  "subtitle": "Encuesta navideña por familias · ¡Con robo de puntos!",
+  "description": "Solo por familias: duelo al botón, turnos por integrante, 3 strikes y oportunidad de robarse toda la bolsa de puntos.",
+  "questions": [
+    {
+      "id": "mx-01",
+      "category": "Cena de Nochebuena",
+      "question": "¿Qué platillo NO puede faltar en la mesa de Nochebuena en México?",
+      "answers": [
+        {
+          "text": "Pavo relleno",
+          "points": 34,
+          "synonyms": [
+            "pavo",
+            "guajolote",
+            "pavo navideño",
+            "pavo al horno"
+          ]
+        },
+        {
+          "text": "Romeritos con mole",
+          "points": 24,
+          "synonyms": [
+            "romeritos",
+            "romeros",
+            "mole",
+            "tortitas de camaron"
+          ]
+        },
+        {
+          "text": "Bacalao a la vizcaína",
+          "points": 18,
+          "synonyms": [
+            "bacalao",
+            "pescado"
+          ]
+        },
+        {
+          "text": "Pierna o lomo adobado",
+          "points": 14,
+          "synonyms": [
+            "pierna",
+            "lomo",
+            "cerdo",
+            "puerco",
+            "jamon",
+            "pierna mechada"
+          ]
+        },
+        {
+          "text": "Ensalada de manzana",
+          "points": 10,
+          "synonyms": [
+            "ensalada",
+            "manzana",
+            "ensalada navideña",
+            "spaghetti",
+            "espagueti",
+            "pasta",
+            "tamales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-02",
+      "category": "Posadas",
+      "question": "Menciona algo que siempre hay en una posada mexicana",
+      "answers": [
+        {
+          "text": "Piñata",
+          "points": 36,
+          "synonyms": [
+            "pinata",
+            "piñata",
+            "estrella"
+          ]
+        },
+        {
+          "text": "Ponche caliente",
+          "points": 26,
+          "synonyms": [
+            "ponche",
+            "tejocote",
+            "bebida"
+          ]
+        },
+        {
+          "text": "Aguinaldos / Dulces",
+          "points": 18,
+          "synonyms": [
+            "aguinaldo",
+            "aguinaldos",
+            "dulces",
+            "colacion",
+            "bolsita",
+            "cacahuates"
+          ]
+        },
+        {
+          "text": "Velitas y luces de bengala",
+          "points": 12,
+          "synonyms": [
+            "velas",
+            "velitas",
+            "bengala",
+            "bengalas",
+            "luces",
+            "peregrinos"
+          ]
+        },
+        {
+          "text": "Villancicos / Pedir posada",
+          "points": 8,
+          "synonyms": [
+            "villancicos",
+            "cantos",
+            "letania",
+            "musica",
+            "peregrinacion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-03",
+      "category": "Intercambio",
+      "question": "¿Qué regalo clásico siempre sale en un intercambio navideño?",
+      "answers": [
+        {
+          "text": "Taza o termo",
+          "points": 32,
+          "synonyms": [
+            "taza",
+            "tazas",
+            "termo",
+            "vaso"
+          ]
+        },
+        {
+          "text": "Calcetines o pantuflas",
+          "points": 24,
+          "synonyms": [
+            "calcetines",
+            "calcetas",
+            "pantuflas",
+            "medias"
+          ]
+        },
+        {
+          "text": "Perfume o loción",
+          "points": 18,
+          "synonyms": [
+            "perfume",
+            "locion",
+            "colonia",
+            "crema"
+          ]
+        },
+        {
+          "text": "Chocolates o dulces",
+          "points": 15,
+          "synonyms": [
+            "chocolates",
+            "chocolate",
+            "dulces",
+            "ferrero",
+            "galletas"
+          ]
+        },
+        {
+          "text": "Suéter o bufanda",
+          "points": 11,
+          "synonyms": [
+            "sueter",
+            "bufanda",
+            "chamarra",
+            "ropa",
+            "playera",
+            "gorro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-04",
+      "category": "Árbol de Navidad",
+      "question": "¿Qué adornos le pones al árbol de Navidad?",
+      "answers": [
+        {
+          "text": "Esferas",
+          "points": 38,
+          "synonyms": [
+            "esfera",
+            "esferas",
+            "bolas",
+            "bolitas"
+          ]
+        },
+        {
+          "text": "Serie de luces",
+          "points": 28,
+          "synonyms": [
+            "luces",
+            "serie",
+            "focos",
+            "foquitos",
+            "extension"
+          ]
+        },
+        {
+          "text": "Estrella en la punta",
+          "points": 16,
+          "synonyms": [
+            "estrella",
+            "punta",
+            "angel"
+          ]
+        },
+        {
+          "text": "Escarcha o guirnalda",
+          "points": 11,
+          "synonyms": [
+            "escarcha",
+            "guirnalda",
+            "liston",
+            "moño",
+            "moños",
+            "cinta"
+          ]
+        },
+        {
+          "text": "Muñecos / Bastones de caramelo",
+          "points": 7,
+          "synonyms": [
+            "muñecos",
+            "bastones",
+            "caramelo",
+            "santa",
+            "renos",
+            "campanas",
+            "pie de arbol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-05",
+      "category": "Año Nuevo",
+      "question": "Menciona un ritual clásico de Año Nuevo en México",
+      "answers": [
+        {
+          "text": "Comer las 12 uvas",
+          "points": 38,
+          "synonyms": [
+            "uvas",
+            "12 uvas",
+            "doce uvas",
+            "deseos"
+          ]
+        },
+        {
+          "text": "Salir con las maletas",
+          "points": 25,
+          "synonyms": [
+            "maleta",
+            "maletas",
+            "viaje",
+            "correr",
+            "dar la vuelta"
+          ]
+        },
+        {
+          "text": "Ropa interior roja o amarilla",
+          "points": 18,
+          "synonyms": [
+            "calzones",
+            "calzon",
+            "ropa interior",
+            "rojo",
+            "amarillo",
+            "chones"
+          ]
+        },
+        {
+          "text": "Barrer hacia afuera / Lentejas",
+          "points": 11,
+          "synonyms": [
+            "barrer",
+            "escoba",
+            "lentejas",
+            "dinero",
+            "monedas",
+            "billete"
+          ]
+        },
+        {
+          "text": "Brindis con sidra o champaña",
+          "points": 8,
+          "synonyms": [
+            "brindis",
+            "brindar",
+            "sidra",
+            "champana",
+            "vino",
+            "abrazos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-06",
+      "category": "Recalentado",
+      "question": "¿Cómo se disfruta mejor el recalentado del 25 de diciembre?",
+      "answers": [
+        {
+          "text": "En torta o bolillo",
+          "points": 36,
+          "synonyms": [
+            "torta",
+            "bolillo",
+            "pan",
+            "telera",
+            "sandwich"
+          ]
+        },
+        {
+          "text": "En pijama viendo películas",
+          "points": 24,
+          "synonyms": [
+            "pijama",
+            "peliculas",
+            "sillon",
+            "acostado",
+            "tele",
+            "tv"
+          ]
+        },
+        {
+          "text": "Con toda la familia otra vez",
+          "points": 18,
+          "synonyms": [
+            "familia",
+            "juntos",
+            "reunidos",
+            "platicando",
+            "sobremesa"
+          ]
+        },
+        {
+          "text": "Con refresco o ponche",
+          "points": 13,
+          "synonyms": [
+            "refresco",
+            "coca",
+            "ponche",
+            "cafe",
+            "chocolate"
+          ]
+        },
+        {
+          "text": "En tacos o tostadas",
+          "points": 9,
+          "synonyms": [
+            "tacos",
+            "taco",
+            "tortilla",
+            "tostadas",
+            "plato"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-07",
+      "category": "Clima Decembrino",
+      "question": "¿Qué usas cuando hace mucho frío en diciembre?",
+      "answers": [
+        {
+          "text": "Chamarra o abrigo",
+          "points": 34,
+          "synonyms": [
+            "chamarra",
+            "abrigo",
+            "chaqueta",
+            "sudadera"
+          ]
+        },
+        {
+          "text": "Cobija (de tigre)",
+          "points": 26,
+          "synonyms": [
+            "cobija",
+            "cobertor",
+            "tigre",
+            "san marcos",
+            "frazada",
+            "colcha"
+          ]
+        },
+        {
+          "text": "Suéter",
+          "points": 18,
+          "synonyms": [
+            "sueter",
+            "sweater",
+            "chompa"
+          ]
+        },
+        {
+          "text": "Bufanda y gorro",
+          "points": 13,
+          "synonyms": [
+            "bufanda",
+            "gorro",
+            "gorra",
+            "guantes"
+          ]
+        },
+        {
+          "text": "Calcetines gruesos",
+          "points": 9,
+          "synonyms": [
+            "calcetines",
+            "calcetas",
+            "pantuflas",
+            "botas",
+            "pijama"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-08",
+      "category": "Bebidas",
+      "question": "¿Qué bebida caliente se antoja más en Navidad?",
+      "answers": [
+        {
+          "text": "Ponche de frutas",
+          "points": 38,
+          "synonyms": [
+            "ponche",
+            "ponche navideño",
+            "ponche con piquete"
+          ]
+        },
+        {
+          "text": "Chocolate caliente",
+          "points": 28,
+          "synonyms": [
+            "chocolate",
+            "abuelita",
+            "choco",
+            "cacao"
+          ]
+        },
+        {
+          "text": "Café de olla",
+          "points": 16,
+          "synonyms": [
+            "cafe",
+            "cafecito",
+            "capuchino"
+          ]
+        },
+        {
+          "text": "Atole o champurrado",
+          "points": 12,
+          "synonyms": [
+            "atole",
+            "champurrado",
+            "maicena"
+          ]
+        },
+        {
+          "text": "Té o infusión",
+          "points": 6,
+          "synonyms": [
+            "te",
+            "canela",
+            "manzanilla",
+            "vino caliente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-09",
+      "category": "Sobremesa",
+      "question": "¿Qué frase típica dice una mamá o abuelita mexicana en la cena?",
+      "answers": [
+        {
+          "text": "Sírvete más / Come bien",
+          "points": 34,
+          "synonyms": [
+            "sirvete",
+            "come",
+            "mas comida",
+            "otro plato",
+            "flaco",
+            "no has comido"
+          ]
+        },
+        {
+          "text": "Tápate que hace frío",
+          "points": 24,
+          "synonyms": [
+            "tapate",
+            "sueter",
+            "chamarra",
+            "frio",
+            "enfermar"
+          ]
+        },
+        {
+          "text": "Deja el celular",
+          "points": 18,
+          "synonyms": [
+            "celular",
+            "telefono",
+            "pantalla",
+            "suelta el cel"
+          ]
+        },
+        {
+          "text": "Llévate recalentado / Tupper",
+          "points": 14,
+          "synonyms": [
+            "recalentado",
+            "tupper",
+            "toper",
+            "llevate",
+            "para tu casa"
+          ]
+        },
+        {
+          "text": "Ayuden a recoger",
+          "points": 10,
+          "synonyms": [
+            "recoger",
+            "trastes",
+            "lavar",
+            "mesa",
+            "ayudar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-10",
+      "category": "Cine Navideño",
+      "question": "Menciona una película navideña que todos han visto",
+      "answers": [
+        {
+          "text": "Mi Pobre Angelito",
+          "points": 40,
+          "synonyms": [
+            "mi pobre angelito",
+            "home alone",
+            "kevin",
+            "angelito"
+          ]
+        },
+        {
+          "text": "El Grinch",
+          "points": 26,
+          "synonyms": [
+            "grinch",
+            "el grinch"
+          ]
+        },
+        {
+          "text": "El Expreso Polar",
+          "points": 15,
+          "synonyms": [
+            "expreso polar",
+            "polar express",
+            "tren"
+          ]
+        },
+        {
+          "text": "Santa Cláusula",
+          "points": 11,
+          "synonyms": [
+            "santa clausula",
+            "santa claus",
+            "papa noel"
+          ]
+        },
+        {
+          "text": "El Regalo Prometido / Klaus",
+          "points": 8,
+          "synonyms": [
+            "regalo prometido",
+            "turboman",
+            "klaus",
+            "elf",
+            "duende",
+            "cuento de navidad",
+            "jack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-11",
+      "category": "Música",
+      "question": "Menciona una canción o villancico navideño famoso",
+      "answers": [
+        {
+          "text": "Mi Burrito Sabanero",
+          "points": 34,
+          "synonyms": [
+            "burrito",
+            "sabanero",
+            "tuki",
+            "belen"
+          ]
+        },
+        {
+          "text": "Los Peces en el Río",
+          "points": 24,
+          "synonyms": [
+            "peces",
+            "rio",
+            "beben"
+          ]
+        },
+        {
+          "text": "Campana sobre Campana",
+          "points": 18,
+          "synonyms": [
+            "campana",
+            "campanas"
+          ]
+        },
+        {
+          "text": "Noche de Paz",
+          "points": 14,
+          "synonyms": [
+            "noche de paz",
+            "paz"
+          ]
+        },
+        {
+          "text": "Feliz Navidad / Mariah Carey",
+          "points": 10,
+          "synonyms": [
+            "feliz navidad",
+            "mariah",
+            "all i want",
+            "jingle bells",
+            "rodolfo",
+            "reno",
+            "blanca navidad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-12",
+      "category": "Antojitos",
+      "question": "¿Qué comida callejera mexicana extrañarías más si vivieras fuera?",
+      "answers": [
+        {
+          "text": "Tacos (al pastor / asada)",
+          "points": 42,
+          "synonyms": [
+            "tacos",
+            "taco",
+            "pastor",
+            "suadero",
+            "asada",
+            "carnitas",
+            "barbacoa"
+          ]
+        },
+        {
+          "text": "Tamales",
+          "points": 20,
+          "synonyms": [
+            "tamal",
+            "tamales",
+            "guajolota"
+          ]
+        },
+        {
+          "text": "Elotes y esquites",
+          "points": 16,
+          "synonyms": [
+            "elote",
+            "elotes",
+            "esquite",
+            "esquites"
+          ]
+        },
+        {
+          "text": "Quesadillas / Gorditas / Sopes",
+          "points": 12,
+          "synonyms": [
+            "quesadilla",
+            "quesadillas",
+            "gorditas",
+            "sopes",
+            "tlacoyos",
+            "huaraches"
+          ]
+        },
+        {
+          "text": "Pozole o chilaquiles",
+          "points": 10,
+          "synonyms": [
+            "pozole",
+            "chilaquiles",
+            "tortas",
+            "enchiladas",
+            "pambazos",
+            "churros"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-13",
+      "category": "Fiesta",
+      "question": "¿Qué música ponen en la fiesta cuando ya se prendió el ambiente?",
+      "answers": [
+        {
+          "text": "Cumbia / Ángeles Azules",
+          "points": 36,
+          "synonyms": [
+            "cumbia",
+            "cumbias",
+            "angeles azules",
+            "sonora",
+            "dinamita"
+          ]
+        },
+        {
+          "text": "Salsa",
+          "points": 22,
+          "synonyms": [
+            "salsa",
+            "merengue",
+            "bachata"
+          ]
+        },
+        {
+          "text": "Banda / Norteño / Mariachi",
+          "points": 18,
+          "synonyms": [
+            "banda",
+            "norteño",
+            "norteno",
+            "mariachi",
+            "rancheras",
+            "regional"
+          ]
+        },
+        {
+          "text": "Pop en español (Luis Miguel / Juan Gabriel)",
+          "points": 14,
+          "synonyms": [
+            "pop",
+            "luis miguel",
+            "juan gabriel",
+            "jose jose",
+            "timbiriche",
+            "80s",
+            "90s"
+          ]
+        },
+        {
+          "text": "Reggaetón / Electrónica",
+          "points": 10,
+          "synonyms": [
+            "reggaeton",
+            "regueton",
+            "electronica",
+            "disco",
+            "rock",
+            "payaso de rodeo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-14",
+      "category": "Día de Reyes",
+      "question": "¿Qué pasa cuando te sale el muñequito en la Rosca de Reyes?",
+      "answers": [
+        {
+          "text": "Pagas los tamales el 2 de febrero",
+          "points": 44,
+          "synonyms": [
+            "tamales",
+            "candelaria",
+            "febrero",
+            "pagar",
+            "invitar"
+          ]
+        },
+        {
+          "text": "Intentas esconderlo o negarlo",
+          "points": 22,
+          "synonyms": [
+            "esconder",
+            "esconderlo",
+            "ocultar",
+            "tragar",
+            "negar",
+            "mentir"
+          ]
+        },
+        {
+          "text": "Todos se ríen y te señalan",
+          "points": 15,
+          "synonyms": [
+            "rien",
+            "risa",
+            "burla",
+            "señalan",
+            "aplauden",
+            "festejan"
+          ]
+        },
+        {
+          "text": "Te toca también el atole",
+          "points": 11,
+          "synonyms": [
+            "atole",
+            "champurrado",
+            "chocolate",
+            "bebida"
+          ]
+        },
+        {
+          "text": "Te da buena suerte / bendición",
+          "points": 8,
+          "synonyms": [
+            "suerte",
+            "bendicion",
+            "padrino",
+            "vestir al niño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-15",
+      "category": "Viajes",
+      "question": "¿Qué nunca falta en la maleta cuando sales de vacaciones?",
+      "answers": [
+        {
+          "text": "Cargador del celular",
+          "points": 32,
+          "synonyms": [
+            "cargador",
+            "cable",
+            "celular",
+            "telefono",
+            "bateria"
+          ]
+        },
+        {
+          "text": "Cepillo y pasta de dientes",
+          "points": 25,
+          "synonyms": [
+            "cepillo",
+            "pasta",
+            "dientes",
+            "aseo",
+            "shampoo",
+            "desodorante"
+          ]
+        },
+        {
+          "text": "Ropa interior extra",
+          "points": 18,
+          "synonyms": [
+            "ropa interior",
+            "calzones",
+            "calcetines",
+            "ropa",
+            "cambios"
+          ]
+        },
+        {
+          "text": "Dinero / Tarjetas / Identificación",
+          "points": 15,
+          "synonyms": [
+            "dinero",
+            "cartera",
+            "tarjetas",
+            "ine",
+            "pasaporte",
+            "efectivo"
+          ]
+        },
+        {
+          "text": "Tenis / Sandalias / Traje de baño",
+          "points": 10,
+          "synonyms": [
+            "tenis",
+            "zapatos",
+            "sandalias",
+            "chanclas",
+            "traje de baño",
+            "lentes",
+            "bloqueador"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-16",
+      "category": "Deportes",
+      "question": "¿Qué hace un mexicano cuando juega la Selección en el Mundial?",
+      "answers": [
+        {
+          "text": "Gritar los goles y festejar",
+          "points": 34,
+          "synonyms": [
+            "gritar",
+            "gol",
+            "goles",
+            "festejar",
+            "celebrar",
+            "angel"
+          ]
+        },
+        {
+          "text": "Ponerse la playera verde",
+          "points": 24,
+          "synonyms": [
+            "playera",
+            "camiseta",
+            "jersey",
+            "verde",
+            "bandera"
+          ]
+        },
+        {
+          "text": "Reunirse con botana y carne asada",
+          "points": 20,
+          "synonyms": [
+            "botana",
+            "carne asada",
+            "comida",
+            "cerveza",
+            "chelas",
+            "reunion",
+            "amigos"
+          ]
+        },
+        {
+          "text": "Regañar al árbitro o al técnico",
+          "points": 13,
+          "synonyms": [
+            "arbitro",
+            "regañar",
+            "enojarse",
+            "gritarle a la tele",
+            "director tecnico",
+            "entrenador"
+          ]
+        },
+        {
+          "text": "Sufrir y comerse las uñas",
+          "points": 9,
+          "synonyms": [
+            "sufrir",
+            "nervios",
+            "rezar",
+            "llorar",
+            "uñas",
+            "estres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-17",
+      "category": "Tecnología",
+      "question": "¿Qué es lo primero que revisas en tu celular al despertar?",
+      "answers": [
+        {
+          "text": "WhatsApp / Mensajes",
+          "points": 40,
+          "synonyms": [
+            "whatsapp",
+            "whats",
+            "mensajes",
+            "chat",
+            "notificaciones"
+          ]
+        },
+        {
+          "text": "La hora / Apagar la alarma",
+          "points": 25,
+          "synonyms": [
+            "hora",
+            "reloj",
+            "alarma",
+            "despertador"
+          ]
+        },
+        {
+          "text": "Instagram / Facebook / TikTok",
+          "points": 18,
+          "synonyms": [
+            "instagram",
+            "facebook",
+            "tiktok",
+            "redes",
+            "redes sociales",
+            "insta"
+          ]
+        },
+        {
+          "text": "Correo electrónico / Trabajo",
+          "points": 10,
+          "synonyms": [
+            "correo",
+            "mail",
+            "gmail",
+            "trabajo"
+          ]
+        },
+        {
+          "text": "El clima o las noticias",
+          "points": 7,
+          "synonyms": [
+            "clima",
+            "noticias",
+            "youtube",
+            "juegos",
+            "bateria"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-18",
+      "category": "Desayuno",
+      "question": "¿Qué desayunas un domingo en familia en México?",
+      "answers": [
+        {
+          "text": "Chilaquiles",
+          "points": 36,
+          "synonyms": [
+            "chilaquiles",
+            "chilaquil"
+          ]
+        },
+        {
+          "text": "Barbacoa o carnitas",
+          "points": 26,
+          "synonyms": [
+            "barbacoa",
+            "carnitas",
+            "birria",
+            "menudo",
+            "pancita",
+            "consome"
+          ]
+        },
+        {
+          "text": "Huevos al gusto",
+          "points": 16,
+          "synonyms": [
+            "huevo",
+            "huevos",
+            "revueltos",
+            "estrellados",
+            "rancheros"
+          ]
+        },
+        {
+          "text": "Tamales con atole",
+          "points": 13,
+          "synonyms": [
+            "tamales",
+            "tamal",
+            "atole",
+            "champurrado"
+          ]
+        },
+        {
+          "text": "Pan dulce con café / Hot cakes",
+          "points": 9,
+          "synonyms": [
+            "pan",
+            "pan dulce",
+            "concha",
+            "cafe",
+            "hot cakes",
+            "molletes",
+            "fruta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-19",
+      "category": "Excusas",
+      "question": "¿Qué excusa pones cuando llegas tarde a una reunión familiar?",
+      "answers": [
+        {
+          "text": "Había muchísimo tráfico",
+          "points": 42,
+          "synonyms": [
+            "trafico",
+            "transito",
+            "choque",
+            "avenida",
+            "camino",
+            "periferico"
+          ]
+        },
+        {
+          "text": "No encontraba dónde estacionarme",
+          "points": 20,
+          "synonyms": [
+            "estacionamiento",
+            "estacionar",
+            "lugar",
+            "coche",
+            "carro"
+          ]
+        },
+        {
+          "text": "Pasé a comprar algo (hielo/postre)",
+          "points": 16,
+          "synonyms": [
+            "comprar",
+            "tienda",
+            "hielo",
+            "postre",
+            "regalo",
+            "refresco",
+            "fila"
+          ]
+        },
+        {
+          "text": "Se me hizo tarde arreglándome",
+          "points": 13,
+          "synonyms": [
+            "arreglar",
+            "bañar",
+            "vestir",
+            "maquillar",
+            "listo",
+            "salir"
+          ]
+        },
+        {
+          "text": "Me quedé dormido / Se me olvidó algo",
+          "points": 9,
+          "synonyms": [
+            "dormido",
+            "olvido",
+            "llaves",
+            "regrese",
+            "trabajo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-20",
+      "category": "Postres",
+      "question": "¿Qué postre navideño o mexicano te hace agua la boca?",
+      "answers": [
+        {
+          "text": "Ensalada de manzana",
+          "points": 32,
+          "synonyms": [
+            "manzana",
+            "ensalada"
+          ]
+        },
+        {
+          "text": "Buñuelos con miel",
+          "points": 24,
+          "synonyms": [
+            "bunuelos",
+            "buñuelos",
+            "miel",
+            "azucar"
+          ]
+        },
+        {
+          "text": "Pastel (tres leches / chocolate)",
+          "points": 20,
+          "synonyms": [
+            "pastel",
+            "tres leches",
+            "tarta",
+            "pay",
+            "cheesecake"
+          ]
+        },
+        {
+          "text": "Flan o gelatina",
+          "points": 14,
+          "synonyms": [
+            "flan",
+            "gelatina",
+            "arroz con leche",
+            "carlota"
+          ]
+        },
+        {
+          "text": "Churros / Fresas con crema",
+          "points": 10,
+          "synonyms": [
+            "churros",
+            "fresas",
+            "galletas",
+            "helado",
+            "nieve",
+            "fruitcake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-21",
+      "category": "Niñez",
+      "question": "¿Qué juguete clásico pedías en tu carta a Santa o a los Reyes?",
+      "answers": [
+        {
+          "text": "Bicicleta / Patines / Avalancha",
+          "points": 32,
+          "synonyms": [
+            "bicicleta",
+            "bici",
+            "patines",
+            "patineta",
+            "avalancha",
+            "scooter"
+          ]
+        },
+        {
+          "text": "Videojuegos / Consola",
+          "points": 26,
+          "synonyms": [
+            "videojuegos",
+            "consola",
+            "nintendo",
+            "playstation",
+            "xbox",
+            "atari",
+            "gameboy"
+          ]
+        },
+        {
+          "text": "Muñeca (Barbie) / Peluche",
+          "points": 18,
+          "synonyms": [
+            "muñeca",
+            "muneca",
+            "barbie",
+            "peluche",
+            "bebote",
+            "nenuco"
+          ]
+        },
+        {
+          "text": "Balón de fútbol",
+          "points": 14,
+          "synonyms": [
+            "balon",
+            "pelota",
+            "futbol"
+          ]
+        },
+        {
+          "text": "Carritos / Lego / Juego de mesa",
+          "points": 10,
+          "synonyms": [
+            "carritos",
+            "hot wheels",
+            "carros",
+            "lego",
+            "juego de mesa",
+            "pista",
+            "robot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-22",
+      "category": "Casa Mexicana",
+      "question": "Menciona algo que SIEMPRE encuentras en una casa mexicana",
+      "answers": [
+        {
+          "text": "Bote de yogurt con frijoles o salsa",
+          "points": 34,
+          "synonyms": [
+            "yogurt",
+            "frijoles",
+            "crema",
+            "bote",
+            "tupper",
+            "refri",
+            "salsa"
+          ]
+        },
+        {
+          "text": "Lata de galletas con hilos y agujas",
+          "points": 26,
+          "synonyms": [
+            "galletas",
+            "lata",
+            "hilos",
+            "agujas",
+            "costura",
+            "costurero"
+          ]
+        },
+        {
+          "text": "Bolsa llena de bolsas de plástico",
+          "points": 18,
+          "synonyms": [
+            "bolsa",
+            "bolsas",
+            "plastico",
+            "super"
+          ]
+        },
+        {
+          "text": "Cobija de tigre",
+          "points": 13,
+          "synonyms": [
+            "cobija",
+            "tigre",
+            "san marcos"
+          ]
+        },
+        {
+          "text": "Vaporub / Vitacilina / Fotos familiares",
+          "points": 9,
+          "synonyms": [
+            "vaporub",
+            "vitacilina",
+            "fotos",
+            "santo",
+            "virgen",
+            "molcajete",
+            "tortillero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-23",
+      "category": "Supermercado",
+      "question": "¿Qué es lo que SIEMPRE se te olvida comprar cuando vas al súper?",
+      "answers": [
+        {
+          "text": "Lo único por lo que ibas",
+          "points": 30,
+          "synonyms": [
+            "por lo que iba",
+            "lo principal",
+            "lo mas importante",
+            "todo"
+          ]
+        },
+        {
+          "text": "Papel de baño o servilletas",
+          "points": 24,
+          "synonyms": [
+            "papel",
+            "baño",
+            "higienico",
+            "servilletas",
+            "rollo"
+          ]
+        },
+        {
+          "text": "Leche, huevo o pan",
+          "points": 20,
+          "synonyms": [
+            "leche",
+            "huevo",
+            "huevos",
+            "pan",
+            "tortillas"
+          ]
+        },
+        {
+          "text": "Limones, cilantro o cebolla",
+          "points": 15,
+          "synonyms": [
+            "limon",
+            "limones",
+            "cilantro",
+            "cebolla",
+            "jitomate",
+            "chile",
+            "ajo",
+            "sal"
+          ]
+        },
+        {
+          "text": "Bolsas reutilizables",
+          "points": 11,
+          "synonyms": [
+            "bolsas",
+            "bolsa",
+            "hielo",
+            "jabon",
+            "pasta",
+            "aceite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx-24",
+      "category": "Nochebuena",
+      "question": "¿Qué es lo más bonito de celebrar la Nochebuena en familia?",
+      "answers": [
+        {
+          "text": "Estar todos juntos y reunidos",
+          "points": 42,
+          "synonyms": [
+            "juntos",
+            "reunidos",
+            "familia",
+            "union",
+            "convivir",
+            "vernos",
+            "compañia"
+          ]
+        },
+        {
+          "text": "La cena y la comida rica",
+          "points": 22,
+          "synonyms": [
+            "cena",
+            "comida",
+            "cenar",
+            "comer",
+            "ponche"
+          ]
+        },
+        {
+          "text": "Las risas, pláticas y juegos",
+          "points": 16,
+          "synonyms": [
+            "risas",
+            "platicar",
+            "juegos",
+            "diversion",
+            "reir",
+            "sobremesa",
+            "anecdotas"
+          ]
+        },
+        {
+          "text": "Los abrazos y buenos deseos",
+          "points": 12,
+          "synonyms": [
+            "abrazos",
+            "amor",
+            "cariño",
+            "brindis",
+            "salud",
+            "paz"
+          ]
+        },
+        {
+          "text": "Los regalos y la emoción de los niños",
+          "points": 8,
+          "synonyms": [
+            "regalos",
+            "intercambio",
+            "niños",
+            "sorpresas",
+            "recuerdos"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -462,6 +462,58 @@
         </div>
       </div>
     </section>
+
+    <!-- SCREEN 8: 100 MEXICANOS DIJERON (TABLERO EN TV) -->
+    <section class="screen" id="screenFeud" aria-label="Tablero de 100 Mexicanos Dijeron">
+      <div class="feud-stage">
+        <div class="feud-topbar">
+          <div class="feud-meta-pills">
+            <span class="feud-round-pill" id="feudRoundPill">Ronda 1 de 6</span>
+            <span class="feud-cat-pill" id="feudCatPill">Cena de Nochebuena</span>
+            <span class="double-badge" id="feudDoubleBadge" hidden>★ RONDA DOBLE ★</span>
+          </div>
+          <div class="feud-pot-box">
+            <span>BOLSA</span>
+            <strong id="feudPotNum">0</strong>
+          </div>
+          <div class="feud-strikes-row" id="feudStrikesRow" aria-label="Strikes">
+            <span class="feud-strike-dot">✕</span>
+            <span class="feud-strike-dot">✕</span>
+            <span class="feud-strike-dot">✕</span>
+          </div>
+          <div class="timer-badge" id="feudTimerBadge">--</div>
+        </div>
+
+        <div class="feud-question-banner" id="feudQuestionBanner">Cargando encuesta…</div>
+
+        <div class="feud-main-grid">
+          <div class="feud-board-col">
+            <div class="feud-slots-list" id="feudSlotsList"></div>
+            <div class="feud-event-toast" id="feudEventToast" hidden></div>
+          </div>
+
+          <aside class="feud-side-col">
+            <div class="feud-turn-card" id="feudTurnCard"></div>
+            <div class="feud-families-mini" id="feudFamiliesMini"></div>
+          </aside>
+        </div>
+
+        <div class="host-bar">
+          <div class="host-bar-left">
+            <button type="button" class="btn-secondary" id="feudBackSetupBtn">
+              <span data-hicon="home" data-size="16"></span> Menú principal
+            </button>
+            <span class="shortcut-hint" id="feudHostHint">Tip: Toca cualquier casilla cerrada para revelarla manualmente</span>
+          </div>
+          <div class="host-bar-right">
+            <button type="button" class="btn-primary" id="feudNextRoundBtn" hidden>Siguiente ronda →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant animated red X strike flash -->
+      <div class="feud-strike-flash" id="feudStrikeFlash" hidden aria-hidden="true">✕</div>
+    </section>
   </main>
 
   <!-- Live floating reactions layer -->

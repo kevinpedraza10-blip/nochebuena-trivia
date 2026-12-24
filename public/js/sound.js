@@ -124,6 +124,20 @@
     playApplause(durationSec = 2.6) {
       playApplause(durationSec);
     },
+    playBuzz() {
+      playTone(620, 0.14, 0, 'sawtooth', 0.12);
+      playTone(880, 0.22, 0.08, 'triangle', 0.15);
+    },
+    playStrike() {
+      // Classic low gameshow buzzer (BZZZT!)
+      playTone(155, 0.42, 0, 'sawtooth', 0.16);
+      playTone(146, 0.42, 0.02, 'square', 0.11);
+    },
+    playFeudHit() {
+      // Bright classic survey board flip chime (DING-DING!)
+      playTone(783.99, 0.12, 0, 'triangle', 0.15);
+      playTone(1046.5, 0.34, 0.09, 'triangle', 0.17);
+    },
     playPodium() {
       playApplause(3.2);
       const notes = [

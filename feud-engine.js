@@ -162,6 +162,7 @@ function startFeudRound(room, roundIndex, totalRounds, familyMap, clearTimersFn,
     faceoffPlayers,
     faceoffQueue: [],
     faceoffBest: null,
+    faceoffAttempts: 0,
     controllingFamilyId: faceoffPlayers.length === 1 ? faceoffPlayers[0].familyId : null,
     stealingFamilyId: null,
     activeFamilyId: faceoffPlayers.length === 1 ? faceoffPlayers[0].familyId : null,
@@ -196,15 +197,15 @@ function finishFeudRound(room, winnerFamilyId, reasonEvent, familyMap, clearTime
   const f = room.feud;
   if (!f) return;
 
-  const finalAward = f.pot * f.multiplier;
+  const finalAward = winnerFamilyId ? f.pot * f.multiplier : 0;
   if (winnerFamilyId && finalAward > 0) {
     awardPotToFamily(room, winnerFamilyId, finalAward);
   }
 
-  const famInfo = familyMap.get(winnerFamilyId);
+  const famInfo = winnerFamilyId ? familyMap.get(winnerFamilyId) : null;
   f.subPhase = 'round_end';
-  f.winnerFamilyId = winnerFamilyId;
-  f.winnerFamilyName = famInfo ? famInfo.name : 'Familia ganadora';
+  f.winnerFamilyId = winnerFamilyId || null;
+  f.winnerFamilyName = winnerFamilyId ? (famInfo ? famInfo.name : 'Familia ganadora') : 'Sin ganador esta ronda';
   f.finalAward = finalAward;
   f.revealed = f.board.answers.map(() => true);
   f.activePlayerId = null;
@@ -316,12 +317,38 @@ function advanceFaceoff(room, familyMap, clearTimersFn, broadcastFn, scheduleRou
     beginPlayPhase(room, f.faceoffBest.familyId, familyMap, clearTimersFn, broadcastFn, scheduleRoundEndFn);
     return;
   }
-  // Nobody hit during face-off: restart buzz with fresh prompt!
+  if (f.revealed.every(Boolean)) {
+    const winFam = f.faceoffBest ? f.faceoffBest.familyId : null;
+    finishFeudRound(
+      room,
+      winFam,
+      { type: 'board_clear', text: winFam ? '¡Tablero completo!' : 'Tablero revelado · Pasando a la siguiente encuesta' },
+      familyMap,
+      clearTimersFn,
+      broadcastFn,
+      scheduleRoundEndFn
+    );
+    return;
+  }
+  // Nobody hit during face-off: allow 1 retry, then auto-advance to next round so game never stalls
+  f.faceoffAttempts = (f.faceoffAttempts || 0) + 1;
+  if (f.faceoffAttempts >= 2) {
+    finishFeudRound(
+      room,
+      null,
+      { type: 'miss', text: 'Nadie acertó tras 2 duelos · Pasando a la siguiente encuesta' },
+      familyMap,
+      clearTimersFn,
+      broadcastFn,
+      scheduleRoundEndFn
+    );
+    return;
+  }
   f.subPhase = 'faceoff_buzz';
   f.activeFamilyId = null;
   f.activePlayerId = null;
   f.turnEndsAt = null;
-  f.lastEvent = { type: 'miss', text: 'Nadie acertó en el duelo · ¡Vuelvan a tocar el botón!', ts: Date.now() };
+  f.lastEvent = { type: 'miss', text: 'Nadie acertó · Último intento en el botón (si vuelven a fallar cambia la encuesta)', ts: Date.now() };
   clearTimersFn(room);
   broadcastFn(room);
 }
@@ -484,7 +511,7 @@ function handleFeudTimeout(room, familyMap, clearTimersFn, broadcastFn, schedule
 
 function handleHostRevealSlot(room, slotIndex, awardToActive, familyMap, clearTimersFn, broadcastFn, scheduleRoundEndFn) {
   const f = room.feud;
-  if (!f || !f.board || slotIndex < 0 || slotIndex >= f.board.answers.length) return;
+  if (!f || !f.board || f.subPhase === 'round_end' || slotIndex < 0 || slotIndex >= f.board.answers.length) return;
   if (f.revealed[slotIndex]) return;
 
   const ans = f.board.answers[slotIndex];
@@ -511,19 +538,33 @@ function handleHostRevealSlot(room, slotIndex, awardToActive, familyMap, clearTi
       );
       return;
     }
-    if (f.subPhase === 'play_turn' && f.revealed.every(Boolean)) {
-      finishFeudRound(
-        room,
-        f.controllingFamilyId,
-        { type: 'board_clear', text: '¡Tablero limpio! Se llevan toda la bolsa' },
-        familyMap,
-        clearTimersFn,
-        broadcastFn,
-        scheduleRoundEndFn
-      );
+    if (f.subPhase === 'faceoff_answer' && f.activeFamilyId) {
+      if (!f.faceoffBest || slotIndex < f.faceoffBest.rankIndex) {
+        f.faceoffBest = { familyId: f.activeFamilyId, rankIndex: slotIndex, points: ans.points };
+      }
+      advanceFaceoff(room, familyMap, clearTimersFn, broadcastFn, scheduleRoundEndFn);
       return;
     }
   }
+
+  // If all 5 slots are now revealed (in ANY phase, including faceoff_buzz), end the round cleanly!
+  if (f.revealed.every(Boolean)) {
+    const winFam = f.controllingFamilyId || (f.faceoffBest ? f.faceoffBest.familyId : null);
+    finishFeudRound(
+      room,
+      winFam,
+      {
+        type: winFam ? 'board_clear' : 'miss',
+        text: winFam ? '¡Tablero limpio! Se llevan toda la bolsa' : 'Todas las respuestas reveladas · Pasando a la siguiente encuesta'
+      },
+      familyMap,
+      clearTimersFn,
+      broadcastFn,
+      scheduleRoundEndFn
+    );
+    return;
+  }
+
   broadcastFn(room);
 }
 

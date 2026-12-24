@@ -996,10 +996,11 @@
           <div class="feud-faceoff-avatars">${chips}</div>
         `;
       } else if (f.subPhase === 'round_end') {
+        const hasWinner = Boolean(f.winnerFamilyId);
         els.feudTurnCard.innerHTML = `
-          <span class="feud-turn-badge">${icons ? icons.get('trophy', 15) : ''} Ganador de la Ronda</span>
-          <div class="feud-turn-name">${escapeHtml(f.winnerFamilyName || 'Familia ganadora')}</div>
-          <div class="feud-turn-sub">+${(f.finalAward || 0).toLocaleString('es-MX')} puntos a su marcador</div>
+          <span class="feud-turn-badge">${icons ? icons.get(hasWinner ? 'trophy' : 'clock', 15) : ''} ${hasWinner ? 'Ganador de la Ronda' : 'Encuesta Terminada'}</span>
+          <div class="feud-turn-name">${escapeHtml(hasWinner ? (f.winnerFamilyName || 'Familia ganadora') : 'Sin ganador esta ronda')}</div>
+          <div class="feud-turn-sub">${hasWinner ? `+${(f.finalAward || 0).toLocaleString('es-MX')} puntos a su marcador` : 'Nadie sumó puntos · Pasando a la siguiente encuesta'}</div>
         `;
       } else if (f.activePlayer) {
         const badgeText =
@@ -1048,8 +1049,12 @@
     }
 
     if (els.feudNextRoundBtn) {
-      els.feudNextRoundBtn.hidden = f.subPhase !== 'round_end';
-      els.feudNextRoundBtn.textContent = f.roundNumber >= f.totalRounds ? 'Ver Podio Final →' : 'Siguiente ronda →';
+      els.feudNextRoundBtn.hidden = false;
+      if (f.subPhase === 'round_end') {
+        els.feudNextRoundBtn.textContent = f.roundNumber >= f.totalRounds ? 'Ver Podio Final →' : 'Siguiente ronda →';
+      } else {
+        els.feudNextRoundBtn.textContent = f.roundNumber >= f.totalRounds ? 'Terminar y ver Podio →' : 'Saltar encuesta →';
+      }
     }
 
     updateTimerVisual();

@@ -538,15 +538,16 @@
         `;
       }
     } else if (f.subPhase === 'round_end') {
-      const iWon = f.winnerFamilyId === myFamId;
-      const award = f.finalAward || potTotal;
-      const winText = f.winnerFamilyName
+      const hasWinner = Boolean(f.winnerFamilyId);
+      const iWon = hasWinner && f.winnerFamilyId === myFamId;
+      const award = hasWinner ? (f.finalAward || 0) : 0;
+      const winText = hasWinner
         ? `¡${f.winnerFamilyName} ganó +${award.toLocaleString('es-MX')} pts!`
-        : 'Ronda terminada';
+        : 'Nadie sumó puntos en esta encuesta';
       els.phoneFeudStage.innerHTML = `
         <div class="status-card ${iWon ? 'feud-state-my-family' : 'feud-state-rival'}">
-          <div class="feud-role-banner">${iWon ? '🏆 ¡GANÓ TU FAMILIA!' : '📢 RONDA TERMINADA'}</div>
-          <div class="status-big-emoji">${hIcons ? hIcons.get('trophy', 48) : ''}</div>
+          <div class="feud-role-banner">${iWon ? '🏆 ¡GANÓ TU FAMILIA!' : '📢 ENCUESTA TERMINADA'}</div>
+          <div class="status-big-emoji">${hIcons ? hIcons.get(hasWinner ? 'trophy' : 'clock', 48) : ''}</div>
           <h2 class="status-title">${escapeHtml(winText)}</h2>
           <p class="status-desc">Mira las respuestas faltantes en la TV · Ya viene la siguiente ronda.</p>
           ${buildFeudReactionsHtml('¡Celebra en la TV!')}

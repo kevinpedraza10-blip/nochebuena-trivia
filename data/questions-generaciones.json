@@ -1,0 +1,842 @@
+{
+  "gameId": "choque-generaciones",
+  "mode": "trivia",
+  "title": "Choque de Generaciones",
+  "subtitle": "Ayer vs. Hoy · Edición Nochebuena y Deportes",
+  "description": "52 preguntas con 3 niveles de dificultad (Fácil, Media y Difícil): clásicos del ayer, cultura actual, deportes y Nochebuena.",
+  "defaultTimerSeconds": 15,
+  "questions": [
+    {
+      "id": "gen-01",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "question": "¿Qué representan tradicionalmente los 7 picos de la piñata navideña mexicana?",
+      "options": [
+        "Los 7 días de la semana",
+        "Los 7 pecados capitales",
+        "Los 7 Reyes Magos",
+        "Los 7 mares del mundo"
+      ],
+      "correctIndex": 1,
+      "funFact": "Al romperla con los ojos vendados (la fe) y el palo (la virtud), caen las frutas y dulces como símbolo de las bendiciones.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-02",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Vida Cotidiana",
+      "question": "Antes de Spotify y YouTube, ¿para qué servía un lápiz o pluma junto a un casete de música?",
+      "options": [
+        "Para limpiar el polvo del estéreo",
+        "Para enrollar la cinta cuando se salía",
+        "Para subir el volumen manual",
+        "Para grabar tu voz directamente"
+      ],
+      "correctIndex": 1,
+      "funFact": "Cuando la grabadora se 'comía' la cinta, un lápiz hexagonal era el mejor técnico de audio de toda la casa.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-03",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Expresiones",
+      "question": "En los memes y pláticas actuales, si alguien dice 'mi primera chamba' o 'me voy a la chamba', ¿a qué se refiere?",
+      "options": [
+        "Al trabajo o empleo",
+        "A una fiesta sorpresa",
+        "A estudiar toda la noche",
+        "A salir a hacer ejercicio"
+      ],
+      "correctIndex": 0,
+      "funFact": "Aunque la palabra 'chamba' nació en México hace décadas, los memes recientes la volvieron tendencia entre jóvenes de toda Latinoamérica.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-04",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Música",
+      "question": "¿Cuál era el nombre real del 'Grillito Cantor' (Cri-Cri), creador de El Ratón Vaquero?",
+      "options": [
+        "Roberto Gómez Bolaños",
+        "Xavier López",
+        "Francisco Gabilondo Soler",
+        "Pedro Infante"
+      ],
+      "correctIndex": 2,
+      "funFact": "Cri-Cri estrenó su programa en la XEW en 1934 y sus canciones siguen pasando de abuelos a nietos.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-05",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Gastronomía",
+      "question": "¿Qué fruta chiquita, amarilla-naranja y aromática es indispensable en el ponche navideño mexicano?",
+      "options": [
+        "Maracuyá",
+        "Níspero",
+        "Carambola",
+        "Tejocote"
+      ],
+      "correctIndex": 3,
+      "funFact": "Su nombre viene del náhuatl texócotl ('fruto ácido como piedra') y llena de aroma las casas cada diciembre.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-06",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Videojuegos",
+      "question": "En el famoso videojuego Minecraft, ¿qué pasa normalmente cuando cae la noche y no tienes refugio?",
+      "options": [
+        "Aparecen monstruos como creepers y zombis",
+        "Se borra tu partida desde cero",
+        "Tu personaje se queda dormido",
+        "Llueven diamantes del cielo"
+      ],
+      "correctIndex": 0,
+      "funFact": "Regla de oro que los más jóvenes pueden enseñar hoy en la mesa: en Minecraft, antes de que oscurezca, ¡construye tu casita!",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-07",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Televisión",
+      "question": "En la televisión mexicana de los domingos por la mañana, ¿qué personaje preguntaba '¿Le entras a la catafixia?'?",
+      "options": [
+        "Cantinflas",
+        "Chabelo",
+        "Tin Tan",
+        "Capulina"
+      ],
+      "correctIndex": 1,
+      "funFact": "En Familia con Chabelo estuvo al aire casi 48 años seguidos (de 1967 a 2015), marcando las mañanas de domingo de México.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-08",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Cine",
+      "question": "En la primera película de Mi Pobre Angelito (Home Alone), ¿a qué ciudad viaja la familia cuando olvidan a Kevin?",
+      "options": [
+        "Londres",
+        "Roma",
+        "París",
+        "Nueva York"
+      ],
+      "correctIndex": 2,
+      "funFact": "En la primera película (1990) viajan a París; fue hasta la segunda entrega cuando Kevin se pierde en Nueva York.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-09",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Expresiones",
+      "question": "Si alguien joven dice que en la plática 'tiraste factos', ¿qué te está diciendo?",
+      "options": [
+        "Que contaste un chiste malo",
+        "Que te enojaste sin motivo",
+        "Que pusiste una excusa",
+        "Que dijiste puras verdades contundentes"
+      ],
+      "correctIndex": 3,
+      "funFact": "Viene del inglés 'facts' (hechos). ¡Perfecta para usarla hoy en la cena cuando alguien diga una gran verdad!",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-10",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Tecnología",
+      "question": "En los teléfonos fijos antiguos con disco giratorio, ¿qué número tardaba más tiempo en regresar al marcarlo?",
+      "options": [
+        "El 0",
+        "El 1",
+        "El 5",
+        "El 9"
+      ],
+      "correctIndex": 0,
+      "funFact": "El 0 estaba al final del recorrido del disco y daba 10 pulsos; equivocarte en el último dígito significaba colgar y empezar otra vez.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-11",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "question": "¿En qué fechas exactas se celebran tradicionalmente las 9 posadas en México?",
+      "options": [
+        "Del 12 al 20 de diciembre",
+        "Del 16 al 24 de diciembre",
+        "Del 15 al 23 de diciembre",
+        "Del 17 al 25 de diciembre"
+      ],
+      "correctIndex": 1,
+      "funFact": "Simbolizan los 9 días del recorrido de María y José hacia Belén, cerrando con la celebración de la Nochebuena.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-12",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Redes",
+      "question": "¿Qué significan las siglas 'POV' que aparecen en miles de videos de TikTok, Reels y YouTube?",
+      "options": [
+        "Plan Oficial de Vacaciones",
+        "Para Oír en Vivo",
+        "Punto de Vista (Point of View)",
+        "Perfil Online Verificado"
+      ],
+      "correctIndex": 2,
+      "funFact": "Se usa para ponerte en los zapatos de quien vive una escena, como 'POV: llegas por recalentado el 25 de diciembre'.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-13",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Música",
+      "question": "¿Cuál de estas canciones inolvidables llevó a la cima al 'Príncipe de la Canción', José José?",
+      "options": [
+        "Querida",
+        "Bésame Mucho",
+        "Amor Eterno",
+        "El Triste"
+      ],
+      "correctIndex": 3,
+      "funFact": "Su interpretación de El Triste en 1970 (compuesta por Roberto Cantoral) es uno de los momentos más recordados de la música mexicana.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-14",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Refranes",
+      "question": "Completa este clásico refrán popular: 'Camarón que se duerme...'",
+      "options": [
+        "...se lo lleva la corriente",
+        "...se queda sin posada",
+        "...amanece más temprano",
+        "...no escucha el villancico"
+      ],
+      "correctIndex": 0,
+      "funFact": "Un refrán que ha sobrevivido generaciones enteras y sigue aplicando igual cuando se trata de alcanzar postre en la cena.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-15",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Cultura Pop",
+      "question": "¿De qué país vienen el K-Pop (como BTS o BLACKPINK) y las series conocidas como K-dramas?",
+      "options": [
+        "Japón",
+        "Corea del Sur",
+        "China",
+        "Tailandia"
+      ],
+      "correctIndex": 1,
+      "funFact": "La 'K' viene de Korea (Corea del Sur). Hoy su música y sus novelas románticas tienen fans de todas las edades.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-16",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Fotografía",
+      "question": "Antes de las cámaras del celular, ¿cuántas fotos traía normalmente un rollo fotográfico común de 35 mm?",
+      "options": [
+        "10 o 15 fotos",
+        "50 o 60 fotos",
+        "24 o 36 fotos",
+        "100 fotos exactas"
+      ],
+      "correctIndex": 2,
+      "funFact": "Cada foto se cuidaba muchísimo, y no sabías si alguien había parpadeado hasta recoger el sobre impreso días después.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-17",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Historia",
+      "question": "¿Cuál es el nombre tradicional en náhuatl de la flor de Nochebuena, originaria de México?",
+      "options": [
+        "Cempasúchil",
+        "Xochimilco",
+        "Teocintle",
+        "Cuetlaxóchitl"
+      ],
+      "correctIndex": 3,
+      "funFact": "Cuetlaxóchitl significa 'flor que se marchita' o 'flor de pétalos como cuero'. De México salió para decorar la Navidad en todo el planeta.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "gen-18",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "question": "Al pedir posada, ¿qué responden tradicionalmente los de adentro la primera vez que tocan la puerta?",
+      "options": [
+        "¡Aquí no es mesón, sigan adelante!",
+        "¡Pasen todos que ya está el ponche!",
+        "¡Entren santos peregrinos!",
+        "¡No tenemos velas ni piñata!"
+      ],
+      "correctIndex": 0,
+      "funFact": "'Aquí no es mesón, sigan adelante, yo no debo abrir, no sea algún tunante' — el verso que une a toda la familia cada diciembre.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-19",
+      "era": "deportes",
+      "eraLabel": "Deportes · Clásicos",
+      "category": "Deportes",
+      "question": "¿En qué dos años del siglo XX fue México sede de la Copa Mundial de Fútbol de la FIFA?",
+      "options": [
+        "1966 y 1982",
+        "1970 y 1986",
+        "1974 y 1990",
+        "1968 y 1994"
+      ],
+      "correctIndex": 1,
+      "funFact": "En 1970 se coronó Pelé y en 1986 Maradona en el Estadio Azteca; además en 2026 México hizo historia como primer país tres veces sede.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-20",
+      "era": "deportes",
+      "eraLabel": "Deportes · Boxeo",
+      "category": "Deportes",
+      "question": "¿Con qué famoso apodo se conoce a la leyenda del boxeo mexicano Julio César Chávez?",
+      "options": [
+        "El Gran Campeón Mexicano",
+        "El Rayo de Jalisco",
+        "El Toro de Etchohuaquila",
+        "El Huracán Azteca"
+      ],
+      "correctIndex": 0,
+      "funFact": "Chávez llegó a acumular un récord histórico de 89 victorias y 1 empate antes de conocer su primera derrota profesional.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-21",
+      "era": "deportes",
+      "eraLabel": "Deportes · Béisbol",
+      "category": "Deportes",
+      "question": "¿Qué legendario lanzador mexicano de los Dodgers de Los Ángeles desató la fiebre llamada 'La Fernandomanía'?",
+      "options": [
+        "Vinicio Castilla",
+        "Hugo Sánchez",
+        "Fernando Valenzuela",
+        "Héctor Espino"
+      ],
+      "correctIndex": 2,
+      "funFact": "En 1981 Fernando 'El Toro' Valenzuela ganó el Novato del Año, el Cy Young y la Serie Mundial en la misma temporada.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "gen-22",
+      "era": "deportes",
+      "eraLabel": "Deportes · Mundiales",
+      "category": "Deportes",
+      "question": "¿En qué estadio mexicano anotó Diego Maradona el famoso gol de 'La Mano de Dios' en 1986?",
+      "options": [
+        "Estadio Jalisco",
+        "Estadio Universitario",
+        "Estadio Cuauhtémoc",
+        "Estadio Azteca"
+      ],
+      "correctIndex": 3,
+      "funFact": "En ese mismo partido contra Inglaterra anotó minutos después el llamado 'Gol del Siglo', regateando desde media cancha.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-23",
+      "era": "deportes",
+      "eraLabel": "Deportes · Actual",
+      "category": "Deportes",
+      "question": "¿En qué deporte se ha destacado el mexicano Sergio 'Checo' Pérez compitiendo en pistas de todo el mundo?",
+      "options": [
+        "Fórmula 1 (Automovilismo)",
+        "Tenis profesional",
+        "Ciclismo de ruta",
+        "Motociclismo MotoGP"
+      ],
+      "correctIndex": 0,
+      "funFact": "En 2022 ganó el mítico Gran Premio de Mónaco y en 2023 consiguió el subcampeonato mundial de pilotos de Fórmula 1.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-24",
+      "era": "deportes",
+      "eraLabel": "Deportes · Actual",
+      "category": "Deportes",
+      "question": "¿Cuál es el deporte que domina el tapatío Saúl 'Canelo' Álvarez, múltiple campeón mundial?",
+      "options": [
+        "Lucha libre",
+        "Boxeo",
+        "Taekwondo",
+        "Artes marciales mixtas"
+      ],
+      "correctIndex": 1,
+      "funFact": "En 2021 se convirtió en el primer boxeador latinoamericano en conquistar los 4 cinturones principales del peso supermediano.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-25",
+      "era": "deportes",
+      "eraLabel": "Deportes · Reglas",
+      "category": "Deportes",
+      "question": "¿Cuántos jugadores por equipo inician en la cancha en un partido oficial de fútbol soccer?",
+      "options": [
+        "9 jugadores",
+        "10 jugadores",
+        "11 jugadores",
+        "12 jugadores"
+      ],
+      "correctIndex": 2,
+      "funFact": "Diez jugadores de campo y un portero — aunque en las cascaritas familiares de la calle siempre se juega con los que lleguen.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-26",
+      "era": "deportes",
+      "eraLabel": "Deportes · Orgullo",
+      "category": "Deportes",
+      "question": "¿Qué golfista mexicana llegó a ser número 1 del mundo durante más de tres años seguidos?",
+      "options": [
+        "Paola Espinosa",
+        "Ana Gabriela Guevara",
+        "Soraya Jiménez",
+        "Lorena Ochoa"
+      ],
+      "correctIndex": 3,
+      "funFact": "Nacida en Guadalajara, Lorena Ochoa ganó 27 torneos de la LPGA y forma parte del Salón de la Fama del Golf Mundial.",
+      "difficulty": "dificil"
+    },
+    {
+      "id": "gen-27",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Televisión",
+      "question": "¿Qué famoso comediante y escritor mexicano creó e interpretó a El Chavo del 8 y El Chapulín Colorado?",
+      "options": [
+        "Roberto Gómez Bolaños (Chespirito)",
+        "Mario Moreno (Cantinflas)",
+        "Germán Valdés (Tin Tan)",
+        "Eugenio Derbez"
+      ],
+      "correctIndex": 0,
+      "funFact": "Sus programas se han traducido a decenas de idiomas y siguen haciendo reír a abuelos, papás y nietos por igual.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-28",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Vida Cotidiana",
+      "question": "Antes de Netflix, ¿qué tenías que hacer con una película en VHS antes de devolverla al videoclub para evitar multa?",
+      "options": [
+        "Limpiar la caja con alcohol",
+        "Regresarla rebobinada al inicio",
+        "Pegarle una etiqueta nueva",
+        "Entregarla antes del mediodía"
+      ],
+      "correctIndex": 1,
+      "funFact": "'Sea amable, rebobine' era la frase más famosa de los noventa; ¡incluso existían rebobinadores en forma de carrito!",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-29",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Redes",
+      "question": "¿Qué aplicación de celular se volvió famosa por mensajes que desaparecen y filtros divertidos de caras?",
+      "options": [
+        "LinkedIn",
+        "Spotify",
+        "Snapchat",
+        "Google Maps"
+      ],
+      "correctIndex": 2,
+      "funFact": "Muchos filtros que hoy vemos en Instagram y TikTok se popularizaron primero gracias a Snapchat.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-30",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Videojuegos",
+      "question": "Cuando los jóvenes terminan una partida en línea y escriben 'GG' en el chat, ¿qué significa?",
+      "options": [
+        "Gran Gol",
+        "Gané Gratis",
+        "Gente Genial",
+        "Good Game (Buen juego)"
+      ],
+      "correctIndex": 3,
+      "funFact": "Es la forma deportiva y amable de saludarse al final de una partida, ganes o pierdas.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-31",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Gastronomía",
+      "question": "¿Qué ingrediente dulce le da su color oscuro y sabor tradicional al ponche y a la miel de los buñuelos?",
+      "options": [
+        "Piloncillo",
+        "Azafrán",
+        "Jengibre en polvo",
+        "Cardamomo"
+      ],
+      "correctIndex": 0,
+      "funFact": "El piloncillo se elabora con jugo de caña de azúcar cocido y moldeado en conos; su aroma es sinónimo de diciembre.",
+      "difficulty": "media"
+    },
+    {
+      "id": "gen-32",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "question": "Si al partir la Rosca de Reyes el 6 de enero te sale el muñequito, ¿qué te toca invitar el 2 de febrero?",
+      "options": [
+        "El ponche de Año Nuevo",
+        "Los tamales del Día de la Candelaria",
+        "La cena del 14 de febrero",
+        "La piñata de la siguiente Navidad"
+      ],
+      "correctIndex": 1,
+      "funFact": "Y todos sabemos que siempre hay alguien que intenta esconder el muñequito para no pagar los tamales.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-33",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Música",
+      "question": "¿Qué inconfundible cantante mexicana inmortalizó canciones como 'Rata de Dos Patas' y 'Cheque en Blanco'?",
+      "options": [
+        "Rocío Dúrcal",
+        "Lola Beltrán",
+        "Paquita la del Barrio",
+        "Yuri"
+      ],
+      "correctIndex": 2,
+      "funFact": "Su famosa frase '¿Me estás oyendo, inútil?' es ya parte del folclore popular de toda Latinoamérica.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-34",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Tecnología",
+      "question": "¿Cómo se llama el asistente de voz inteligente de Amazon que responde en bocinas cuando dices su nombre?",
+      "options": [
+        "Siri",
+        "Cortana",
+        "Bixby",
+        "Alexa"
+      ],
+      "correctIndex": 3,
+      "funFact": "Hoy en día en muchas casas basta decir 'Alexa, pon villancicos' para arrancar la fiesta navideña.",
+      "difficulty": "facil"
+    },
+    {
+      "id": "gen-35",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "difficulty": "media",
+      "question": "¿De qué color es tradicionalmente el traje de los tres Reyes Magos que aparecen en los nacimientos mexicanos?",
+      "options": [
+        "Todos visten igual de blanco",
+        "Túnicas coloridas con capas reales y coronas",
+        "Trajes de charro navideños",
+        "Capas negras con estrellas"
+      ],
+      "correctIndex": 1,
+      "funFact": "Melchor, Gaspar y Baltasar simbolizan las distintas regiones del mundo llevando oro, incienso y mirra."
+    },
+    {
+      "id": "gen-36",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Cine Mexicano",
+      "difficulty": "dificil",
+      "question": "¿En qué clásica película mexicana Pedro Infante interpreta al carpintero 'Pepe el Toro'?",
+      "options": [
+        "Los Tres Huastecos",
+        "Nosotros los Pobres",
+        "A Toda Máquina",
+        "Tizoc"
+      ],
+      "correctIndex": 1,
+      "funFact": "Estrenada en 1948, 'Nosotros los Pobres' es una de las películas más vistas en la historia del cine mexicano."
+    },
+    {
+      "id": "gen-37",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Tecnología",
+      "difficulty": "facil",
+      "question": "¿Cuál es la plataforma de videos cortos verticales que popularizó los bailes y retos virales en todo el mundo?",
+      "options": [
+        "TikTok",
+        "Pinterest",
+        "Dropbox",
+        "Skype"
+      ],
+      "correctIndex": 0,
+      "funFact": "Más de mil millones de personas entran cada mes a ver recetas, chistes y bailes en TikTok."
+    },
+    {
+      "id": "gen-38",
+      "era": "deportes",
+      "eraLabel": "Deportes · Olímpicos",
+      "category": "Deportes",
+      "difficulty": "dificil",
+      "question": "¿En qué año fue la Ciudad de México sede de los Juegos Olímpicos de Verano?",
+      "options": [
+        "1964",
+        "1968",
+        "1972",
+        "1976"
+      ],
+      "correctIndex": 1,
+      "funFact": "México 68 fueron los primeros Juegos Olímpicos celebrados en Latinoamérica y dejaron un diseño gráfico icónico."
+    },
+    {
+      "id": "gen-39",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Gastronomía",
+      "difficulty": "media",
+      "question": "¿Qué platillo navideño mexicano combina romeritos con mole, papas cambray y tortitas de camarón?",
+      "options": [
+        "Revoltijo de romeritos",
+        "Chiles en nogada",
+        "Pozole rojo",
+        "Mixiote de res"
+      ],
+      "correctIndex": 0,
+      "funFact": "Los romeritos son un quelite que se consume en México desde la época prehispánica y brillan cada diciembre."
+    },
+    {
+      "id": "gen-40",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Música",
+      "difficulty": "media",
+      "question": "¿Qué cantautor mexicano conocido como 'El Divo de Juárez' compuso 'Amor Eterno' y 'Hasta que te conocí'?",
+      "options": [
+        "Vicente Fernández",
+        "Juan Gabriel",
+        "Marco Antonio Solís",
+        "Joan Sebastian"
+      ],
+      "correctIndex": 1,
+      "funFact": "Juan Gabriel escribió más de 1,800 canciones que han sido cantadas por artistas de todo el planeta."
+    },
+    {
+      "id": "gen-41",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Videojuegos",
+      "difficulty": "media",
+      "question": "¿En qué videojuego los jugadores caen en una isla desde un autobús volador para ser el último en pie?",
+      "options": [
+        "FIFA",
+        "Fortnite",
+        "Candy Crush",
+        "Pac-Man"
+      ],
+      "correctIndex": 1,
+      "funFact": "Fortnite incluso ha organizado conciertos virtuales en vivo dentro del juego con millones de espectadores."
+    },
+    {
+      "id": "gen-42",
+      "era": "deportes",
+      "eraLabel": "Deportes · Fútbol",
+      "category": "Deportes",
+      "difficulty": "dificil",
+      "question": "¿Qué delantero mexicano ganó cinco veces el trofeo 'Pichichi' como máximo goleador de la Liga de España?",
+      "options": [
+        "Cuauhtémoc Blanco",
+        "Javier 'Chicharito' Hernández",
+        "Hugo Sánchez",
+        "Rafael Márquez"
+      ],
+      "correctIndex": 2,
+      "funFact": "Hugo Sánchez brilló con el Atlético y el Real Madrid, famoso por sus goles espectaculares de chilena."
+    },
+    {
+      "id": "gen-43",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Historia",
+      "difficulty": "dificil",
+      "question": "¿En qué siglo se celebraron las primeras posadas en México, iniciadas por frailes agustinos en Acolman?",
+      "options": [
+        "Siglo XVI (1587)",
+        "Siglo XVIII (1750)",
+        "Siglo XIX (1821)",
+        "Siglo XX (1910)"
+      ],
+      "correctIndex": 0,
+      "funFact": "En 1587 Fray Diego de Soria obtuvo permiso para celebrar las 'misas de aguinaldo' en Acolman, Estado de México."
+    },
+    {
+      "id": "gen-44",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Vida Cotidiana",
+      "difficulty": "media",
+      "question": "Antes de los celulares, ¿dónde buscabas el número de teléfono de un negocio o taller en casa?",
+      "options": [
+        "En la Sección Amarilla",
+        "En un periódico deportivo",
+        "En el recibo del agua",
+        "En un casete"
+      ],
+      "correctIndex": 0,
+      "funFact": "La Sección Amarilla era tan gruesa que en muchas casas también servía como banquito o prensa para libros."
+    },
+    {
+      "id": "gen-45",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Expresiones",
+      "difficulty": "media",
+      "question": "Si un joven dice que una canción o película 'está god' o 'es cine', ¿qué significa?",
+      "options": [
+        "Que está aburrida",
+        "Que es buenísima y de gran calidad",
+        "Que dura muy poco",
+        "Que es demasiado vieja"
+      ],
+      "correctIndex": 1,
+      "funFact": "'Es cine' se popularizó con memes del director Martin Scorsese para aplaudir cualquier momento épico."
+    },
+    {
+      "id": "gen-46",
+      "era": "deportes",
+      "eraLabel": "Deportes · Atletismo",
+      "category": "Deportes",
+      "difficulty": "media",
+      "question": "¿Qué velocista sonorense ganó medalla de plata en los 400 metros planos en Atenas 2004?",
+      "options": [
+        "Ana Gabriela Guevara",
+        "María del Rosario Espinoza",
+        "Alexa Moreno",
+        "Paola Longoria"
+      ],
+      "correctIndex": 0,
+      "funFact": "Ana Gabriela Guevara también fue campeona mundial en París 2003 y paralizó a México en cada carrera."
+    },
+    {
+      "id": "gen-47",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Villancicos",
+      "difficulty": "facil",
+      "question": "Completa este famoso villancico: 'Pero mira cómo beben los peces en el río, pero mira cómo beben...'",
+      "options": [
+        "...por ver al Dios nacido",
+        "...porque hace mucho frío",
+        "...cuando llega diciembre",
+        "...en la mesa de los tíos"
+      ],
+      "correctIndex": 0,
+      "funFact": "Aunque su origen es español, 'Los peces en el río' es uno de los villancicos más cantados en todo México."
+    },
+    {
+      "id": "gen-48",
+      "era": "ayer",
+      "eraLabel": "Ayer · Clásicos",
+      "category": "Tecnología",
+      "difficulty": "dificil",
+      "question": "¿Qué capacidad de almacenamiento tenía aproximadamente un disquete clásico de 3.5 pulgadas en los años 90?",
+      "options": [
+        "1.44 Megabytes (MB)",
+        "128 Gigabytes (GB)",
+        "500 Megabytes (MB)",
+        "1 Terabyte (TB)"
+      ],
+      "correctIndex": 0,
+      "funFact": "Hoy una sola foto tomada con celular pesa más que 3 disquetes juntos — y el ícono de 'Guardar' aún tiene su forma."
+    },
+    {
+      "id": "gen-49",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Cultura Pop",
+      "difficulty": "dificil",
+      "question": "¿Qué famosa película animada de Pixar se inspiró profundamente en el Día de Muertos y la familia mexicana?",
+      "options": [
+        "Encanto",
+        "Coco",
+        "Valiente",
+        "Soul"
+      ],
+      "correctIndex": 1,
+      "funFact": "Coco (2017) ganó dos premios Óscar y puso la música tradicional mexicana en el corazón de familias de todo el mundo."
+    },
+    {
+      "id": "gen-50",
+      "era": "deportes",
+      "eraLabel": "Deportes · Clavados",
+      "category": "Deportes",
+      "difficulty": "dificil",
+      "question": "¿Qué deporte le ha dado a México la MAYOR cantidad de medallas en toda la historia de los Juegos Olímpicos?",
+      "options": [
+        "Fútbol",
+        "Clavados",
+        "Tenis",
+        "Natación"
+      ],
+      "correctIndex": 1,
+      "funFact": "Desde Joaquín Capilla hasta Paola Espinosa y Osmar Olvera, México es potencia mundial histórica en clavados."
+    },
+    {
+      "id": "gen-51",
+      "era": "puente",
+      "eraLabel": "Puente · Nochebuena",
+      "category": "Tradición",
+      "difficulty": "dificil",
+      "question": "¿Qué árbol o planta europea originó la tradición moderna del árbol de Navidad decorado con luces?",
+      "options": [
+        "El abeto / pino en Alemania",
+        "El cactus en España",
+        "El olivo en Grecia",
+        "La palmera en Brasil"
+      ],
+      "correctIndex": 0,
+      "funFact": "La costumbre nació en Alemania en el siglo XVI decorando abetos con manzanas y velas antes de llegar al mundo entero."
+    },
+    {
+      "id": "gen-52",
+      "era": "hoy",
+      "eraLabel": "Hoy · Actual",
+      "category": "Tecnología",
+      "difficulty": "dificil",
+      "question": "¿Qué significan las siglas 'IA' que hoy escuchamos en celulares, computadoras y noticias?",
+      "options": [
+        "Internet Avanzado",
+        "Inteligencia Artificial",
+        "Información Automática",
+        "Imagen Digital"
+      ],
+      "correctIndex": 1,
+      "funFact": "¡Hasta las fotos navideñas con gorrito de Santa y elfo de esta trivia fueron creadas con Inteligencia Artificial!"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+/* Nochebuena Trivia — Design System Tokens
+ * Reference 2: "Holly Red & Evergreen" Classic Christmas Color Palette No. 13
+ * Frost Cream #FFF7E8 · Holly Red #B71C3A · Evergreen #0F6A4A · Gold Star #FFD65A
+ * Typography: Outfit (clean geometric bold sans-serif matching Reference 2)
+ */
+
+:root {
+  /* Core Reference 2 Palette */
+  --frost-cream: #fff7e8;
+  --frost-cream-soft: #f5ead4;
+  --holly-red: #b71c3a;
+  --holly-red-dark: #881229;
+  --evergreen: #0f6a4a;
+  --evergreen-deep: #0b5138;
+  --evergreen-darkest: #073927;
+  --gold-star: #ffd65a;
+  --gold-star-deep: #d9a720;
+
+  /* Supporting Reference 1 Pastels */
+  --sage-mint: #cce2ce;
+  --blush-peach: #fde3d8;
+
+  /* Semantic surfaces */
+  --bg-evergreen: #0f6a4a;
+  --bg-evergreen-mid: #0b5138;
+  --bg-evergreen-elevated: #147e59;
+  --surface-parchment: #fff7e8;
+  --surface-parchment-soft: #f4e8d1;
+  --surface-white: #ffffff;
+
+  /* Ink & borders — high legibility for living-room TV (ages 13 to 65+) */
+  --ink-light: #fff7e8;
+  --ink-light-muted: #eef7f0;
+  --ink-dark: #094530;
+  --ink-dark-muted: #285d48;
+  --border-light: rgba(255, 247, 232, 0.28);
+  --border-dark: rgba(15, 106, 74, 0.18);
+
+  /* Festive accents */
+  --crimson: #b71c3a;
+  --crimson-hover: #ce2142;
+  --gold: #ffd65a;
+  --gold-bright: #ffd65a;
+  --pine-accent: #0f6a4a;
+
+  /* Era badges (harmonized with Ref 1 & Ref 2) */
+  --era-ayer-bg: #fde3d8;
+  --era-ayer-ink: #881229;
+  --era-hoy-bg: #ffd65a;
+  --era-hoy-ink: #094530;
+  --era-puente-bg: #fff7e8;
+  --era-puente-ink: #b71c3a;
+  --era-deportes-bg: #cce2ce;
+  --era-deportes-ink: #073927;
+
+  /* 4 Accessible Game Buttons (Harmonized with Holly Red, Evergreen & Gold Star) */
+  --opt-a: #b71c3a;
+  --opt-a-shadow: #7f1126;
+  --opt-b: #1b5583;
+  --opt-b-shadow: #103757;
+  --opt-c: #ffd65a;
+  --opt-c-shadow: #c79a1e;
+  --opt-c-ink: #094530;
+  --opt-d: #137d57;
+  --opt-d-shadow: #094a33;
+
+  /* Typography — High-Legibility TV Broadcast Sans */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 14px 36px rgba(7, 57, 39, 0.3);
+  --shadow-soft: 0 6px 18px rgba(7, 57, 39, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  background-color: var(--evergreen);
+  color: var(--ink-light);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.h-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Signature 4-Color Reference 2 Top Ribbon with Subtle Shimmer */
+.palette-ribbon {
+  height: 7px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 20;
+}
+.palette-ribbon span:nth-child(1) { background: #fff7e8; }
+.palette-ribbon span:nth-child(2) { background: #b71c3a; }
+.palette-ribbon span:nth-child(3) { background: #0f6a4a; }
+.palette-ribbon span:nth-child(4) { background: #ffd65a; }
+.palette-ribbon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: mgRibbonSweep 5.5s ease-in-out infinite;
+}
+
+/* ===================== MOTION GRAPHICS KEYFRAMES ===================== */
+@keyframes mgRibbonSweep {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes mgSlideUpSpring {
+  0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+  70% { opacity: 1; transform: translateY(-3px) scale(1.005); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mgQuestionPop {
+  0% { opacity: 0; transform: scale(0.93) translateY(14px); }
+  65% { opacity: 1; transform: scale(1.015) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes mgOptionStagger {
+  0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mgUrgentPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(183, 28, 58, 0.65); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 12px rgba(183, 28, 58, 0); }
+}
+
+@keyframes mgWinnerPop {
+  0% { opacity: 0; transform: scale(0.82) translateY(18px); }
+  65% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes mgWinnerDance {
+  0%, 100% { transform: translateY(0px) rotate(-3.5deg) scale(1.02, 0.98); }
+  25% { transform: translateY(-10px) rotate(2.5deg) scale(0.98, 1.04); }
+  50% { transform: translateY(-2px) rotate(4deg) scale(1.03, 0.97); }
+  75% { transform: translateY(-9px) rotate(-2.5deg) scale(0.99, 1.03); }
+}
+
+@keyframes mgCrownBounce {
+  0%, 100% { transform: translateY(0px) rotate(8deg) scale(1); }
+  50% { transform: translateY(-7px) rotate(-8deg) scale(1.1); }
+}
+
+@keyframes mgJoyJump {
+  0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1.03, 0.96); }
+  20% { transform: translateY(-16px) rotate(3deg) scale(0.96, 1.06); }
+  45% { transform: translateY(-3px) rotate(5deg) scale(1.04, 0.96); }
+  70% { transform: translateY(-13px) rotate(-3deg) scale(0.97, 1.05); }
+}
+
+@keyframes mgScorePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mgSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mgConfettiFall {
+  0% { transform: translateY(-16px) rotate(0deg) scale(0.9); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.95; }
+  100% { transform: translateY(165px) rotate(320deg) scale(1); opacity: 0; }
+}
+
+@keyframes mgDrift {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.22; }
+  50% { transform: translateY(-14px) translateX(8px) rotate(12deg); opacity: 0.42; }
+}
+
+@keyframes artFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes artTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.art-float {
+  animation: artFloat 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.art-spin {
+  animation: mgSpinSlow 9s linear infinite;
+}
+
+.art-twinkle {
+  animation: artTwinkle 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

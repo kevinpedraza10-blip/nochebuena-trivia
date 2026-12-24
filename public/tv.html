@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nochebuena Trivia · Pantalla TV — Panel Principal</title>
+  <meta name="description" content="Panel principal de TV para jugar Choque de Generaciones y Consenso Familiar en Nochebuena desde el celular con 4 botones grandes." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/tv.css" />
+</head>
+<body class="tv-body">
+  <div class="palette-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="motion-backdrop" aria-hidden="true">
+    <span class="mg-star s1">✦</span>
+    <span class="mg-star s2">❄</span>
+    <span class="mg-star s3">✦</span>
+    <span class="mg-star s4">❄</span>
+    <span class="mg-star s5">✦</span>
+    <span class="mg-star s6">❄</span>
+  </div>
+  <header class="tv-header">
+    <div class="tv-brand">
+      <div class="tv-brand-mark" id="tvBrandMark" aria-hidden="true"></div>
+      <div class="tv-brand-text">
+        <span class="tv-brand-title" id="tvGameTitle">Nochebuena Familiar</span>
+        <span class="tv-brand-sub" id="tvGameSubtitle">Panel Principal · Juegos de Trivia en TV</span>
+      </div>
+    </div>
+
+    <div class="tv-header-center" id="tvHeaderCenter">
+      <span class="header-chip" id="headerModeChip" hidden>Todos contra todos</span>
+      <span class="header-chip" id="headerProgressChip" hidden>Pregunta 1 de 18</span>
+      <span class="header-chip" id="headerRoomChip">Sala: <strong id="headerRoomCode">----</strong></span>
+    </div>
+
+    <div class="tv-header-actions">
+      <button type="button" class="icon-btn" id="showQrModalBtn" title="Mostrar código QR para que alguien más se una en medio de la partida" hidden>
+        <span data-hicon="phone" data-size="16"></span> QR Sala
+      </button>
+      <button type="button" class="icon-btn" id="narratorToggleBtn" aria-pressed="false" title="Leer preguntas en voz alta (Español México)">
+        <span data-hicon="sound" data-size="16"></span> Voz MX: Off
+      </button>
+      <a class="icon-btn" id="openPhonePreviewLink" href="/play" target="_blank" rel="noopener" title="Abrir un control de celular en otra pestaña para probar">
+        <span data-hicon="phone" data-size="16"></span> Probar celular
+      </a>
+      <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Silenciar o activar sonido">
+        <span data-hicon="sound" data-size="16"></span> Sonido
+      </button>
+      <button type="button" class="icon-btn" id="fullscreenBtn" aria-label="Pantalla completa para TV">
+        <span data-hicon="fullscreen" data-size="16"></span> Pantalla completa
+      </button>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- SCREEN 1: PANEL PRINCIPAL (PROPUESTA 3B — SPLIT-SCREEN CON IMAGEN FESTIVA) -->
+    <section class="screen active" id="screenSetup" aria-label="Panel principal de configuración">
+      <div class="setup-split-shell">
+        <!-- LEFT HERO COLUMN (35%): Festive Background Image + Title + Stats + Room Code + Gold CTA -->
+        <aside class="setup-hero-aside">
+          <div class="setup-hero-inner">
+            <div class="setup-tree-emblem" id="setupTreeEmblem" aria-hidden="true"></div>
+            <div class="setup-brand-block">
+              <h1>Nochebuena<br />Trivia</h1>
+              <p>Juego familiar en vivo</p>
+            </div>
+
+            <div class="setup-stat-trio">
+              <div class="setup-stat-card">
+                <span class="stat-num">100</span>
+                <span class="stat-lbl">Preguntas</span>
+              </div>
+              <div class="setup-stat-card">
+                <span class="stat-num">20</span>
+                <span class="stat-lbl">Familiares</span>
+              </div>
+              <div class="setup-stat-card">
+                <span class="stat-num">3</span>
+                <span class="stat-lbl">Niveles</span>
+              </div>
+            </div>
+
+            <div class="setup-room-glass">
+              <span class="setup-room-lbl">CÓDIGO DE SALA:</span>
+              <strong class="setup-room-val" id="setupRoomCode">----</strong>
+            </div>
+
+            <button type="button" class="setup-gold-cta" id="openLobbyBtn">
+              <span>Continuar a usuarios</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT MAIN CANVAS (65%): Warm Frost Cream Panel -->
+        <div class="setup-config-panel">
+          <div class="setup-top-utils">
+            <a class="setup-util-btn" id="setupPhoneLink" href="/play" target="_blank" rel="noopener"><span data-hicon="phone" data-size="16"></span> Probar celular</a>
+            <button type="button" class="setup-util-btn" id="setupSoundBtn"><span data-hicon="sound" data-size="16"></span> Sonido</button>
+            <button type="button" class="setup-util-btn" id="setupFullscreenBtn"><span data-hicon="fullscreen" data-size="16"></span> Pantalla completa</button>
+          </div>
+
+          <div class="setup-sections-stack">
+            <div class="setup-section">
+              <h2 class="setup-section-title">Dinámica</h2>
+              <div class="setup-cards-row" id="setupGameCards" role="radiogroup" aria-label="Dinámica de juego">
+                <!-- Populated from availableGames -->
+              </div>
+            </div>
+
+            <div class="setup-divider"></div>
+
+            <div class="setup-section">
+              <h2 class="setup-section-title">Modalidad</h2>
+              <div class="setup-cards-row" id="setupModeCards" role="radiogroup" aria-label="Modalidad de juego">
+                <button type="button" class="mode-pill-card active" data-team-mode="individual" role="radio" aria-checked="true">
+                  <span class="mode-pill-icon" id="modeIconIndividual" data-hicon="stocking" data-size="24" aria-hidden="true"></span>
+                  <span class="mode-pill-text">
+                    <strong>Todos contra todos</strong>
+                    <small>Competencia individual</small>
+                  </span>
+                  <span class="mode-pill-check" aria-hidden="true">✓</span>
+                </button>
+
+                <button type="button" class="mode-pill-card" data-team-mode="families" role="radio" aria-checked="false">
+                  <span class="mode-pill-icon" id="modeIconFamilies" data-hicon="santa" data-size="24" aria-hidden="true"></span>
+                  <span class="mode-pill-text">
+                    <strong>Por familias</strong>
+                    <small>Promedio justo por equipo</small>
+                  </span>
+                  <span class="mode-pill-check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-divider"></div>
+
+            <div class="setup-section">
+              <div class="setup-section-head-row">
+                <h2 class="setup-section-title">Configuración de partida</h2>
+                <button type="button" class="setup-reset-link" id="resetDeckBtn" hidden title="Volver a habilitar todas las preguntas ya jugadas">
+                  <span data-hicon="refresh" data-size="15"></span> Reiniciar mazo
+                </button>
+              </div>
+              <div class="setup-config-row">
+                <div class="config-box">
+                  <span class="config-box-label">Tiempo por pregunta</span>
+                  <div class="config-seg" id="setupTimerSegmented" role="group" aria-label="Segundos por pregunta">
+                    <button type="button" class="seg-btn" data-timer="10">10s</button>
+                    <button type="button" class="seg-btn" data-timer="12">12s</button>
+                    <button type="button" class="seg-btn active" data-timer="15">15s</button>
+                  </div>
+                </div>
+
+                <div class="config-box">
+                  <span class="config-box-label">Preguntas</span>
+                  <div class="config-seg" id="setupLengthSegmented" role="group" aria-label="Cantidad de preguntas">
+                    <button type="button" class="seg-btn" data-limit="10">10</button>
+                    <button type="button" class="seg-btn active" data-limit="15">15</button>
+                    <button type="button" class="seg-btn" data-limit="20">20</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LOBBY (SELECCIÓN DE USUARIOS) -->
+    <section class="screen" id="screenLobby" aria-label="Selección de usuarios">
+      <div class="lobby-grid">
+        <aside class="join-card">
+          <div>
+            <div class="join-card-eyebrow">Escanea y elige tu nombre</div>
+            <h2 class="join-card-title">Únete desde tu celular</h2>
+          </div>
+
+          <div class="qr-frame">
+            <img id="qrImage" alt="Código QR para unirse al juego desde el celular" />
+          </div>
+
+          <div class="room-code-box">
+            <div class="room-code-label">Código de sala</div>
+            <div class="room-code-value" id="lobbyRoomCode">----</div>
+          </div>
+
+          <div class="join-url-row">
+            <div class="join-url-text" id="joinUrlText">Cargando dirección Wi-Fi…</div>
+            <button type="button" class="copy-link-btn" id="copyLinkBtn">Copiar enlace</button>
+          </div>
+        </aside>
+
+        <div class="lobby-panel">
+          <div class="lobby-hero">
+            <div class="lobby-top-badges">
+              <span class="lobby-pill" id="lobbyGameBadge">Choque de Generaciones</span>
+              <span class="lobby-pill pill-gold" id="lobbyTeamBadge">Todos contra todos</span>
+              <button type="button" class="link-back-btn" id="backToSetupBtn">← Cambiar dinámica o modalidad</button>
+            </div>
+            <h1 id="lobbyTitle">Elijan su usuario en el celular</h1>
+            <p id="lobbyDescription">
+              Cada participante selecciona su nombre en orden alfabético (o escribe otro invitado). Los nombres elegidos se marcan automáticamente como utilizados.
+            </p>
+          </div>
+
+          <div class="roster-section">
+            <div class="roster-header">
+              <span class="roster-title">Participantes listos</span>
+              <span class="roster-count" id="rosterCount">0 conectados</span>
+            </div>
+
+            <div class="player-grid" id="playerGrid"></div>
+            <div class="roster-empty" id="rosterEmpty">
+              Escanea el código QR de la izquierda y elige tu nombre en la lista alfabética para aparecer aquí con tu foto.
+            </div>
+          </div>
+
+          <div class="lobby-footer">
+            <div class="lobby-cta-row">
+              <span class="lobby-hint" id="lobbyStartHint">
+                Se necesita al menos 1 usuario conectado para iniciar el juego.
+              </span>
+              <button type="button" class="btn-primary" id="startGameBtn" disabled>
+                Iniciar juego →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: QUESTION & REVEAL -->
+    <section class="screen" id="screenQuestion" aria-label="Pregunta en curso">
+      <div class="question-stage">
+        <div class="timer-track" aria-hidden="true">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+
+        <div class="question-meta-bar">
+          <div class="meta-left">
+            <span class="era-badge era-puente" id="questionEraBadge">Puente · Nochebuena</span>
+            <span class="diff-badge diff-media" id="questionDiffBadge">★★ Media · 1,000 pts</span>
+            <span class="category-label" id="questionCategory">Tradición</span>
+            <span class="double-badge" id="doublePointsBadge" hidden>★ Puntos dobles ★</span>
+            <span class="unanimous-badge" id="unanimousBadge" hidden>¡Consenso Total! +200</span>
+          </div>
+
+          <div class="meta-right">
+            <div class="answered-pill" id="answeredPill">0 / 0 votaron</div>
+            <div class="timer-badge" id="timerBadge">30</div>
+          </div>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="question-art-card" id="questionArtFrame" aria-hidden="true"></div>
+          <div class="question-copy">
+            <h2 class="question-text" id="questionText">Cargando pregunta…</h2>
+          </div>
+        </article>
+
+        <!-- Live voter status strip with circular photos -->
+        <div class="voter-status-row" id="voterStatusRow" aria-label="Estado de votación"></div>
+
+        <div class="options-grid" id="optionsGrid">
+          <div class="option-tile opt-0" data-index="0">
+            <div class="option-marker">
+              <span class="option-shape" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><polygon points="6,1.2 11.2,10.5 0.8,10.5"/></svg></span>
+              <span class="option-letter">A</span>
+            </div>
+            <div class="option-body">
+              <div class="option-text" id="optText0"></div>
+              <div class="option-votes">
+                <div class="option-vote-bar"><div class="option-vote-fill" id="optBar0"></div></div>
+                <span id="optVotes0">0 votos</span>
+              </div>
+              <div class="option-voters" id="optVoters0"></div>
+            </div>
+            <div class="option-check" id="optCheck0" aria-hidden="true">✓</div>
+          </div>
+
+          <div class="option-tile opt-1" data-index="1">
+            <div class="option-marker">
+              <span class="option-shape" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><polygon points="6,0.8 11.2,6 6,11.2 0.8,6"/></svg></span>
+              <span class="option-letter">B</span>
+            </div>
+            <div class="option-body">
+              <div class="option-text" id="optText1"></div>
+              <div class="option-votes">
+                <div class="option-vote-bar"><div class="option-vote-fill" id="optBar1"></div></div>
+                <span id="optVotes1">0 votos</span>
+              </div>
+              <div class="option-voters" id="optVoters1"></div>
+            </div>
+            <div class="option-check" id="optCheck1" aria-hidden="true">✓</div>
+          </div>
+
+          <div class="option-tile opt-2" data-index="2">
+            <div class="option-marker">
+              <span class="option-shape" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="4.6"/></svg></span>
+              <span class="option-letter">C</span>
+            </div>
+            <div class="option-body">
+              <div class="option-text" id="optText2"></div>
+              <div class="option-votes">
+                <div class="option-vote-bar"><div class="option-vote-fill" id="optBar2"></div></div>
+                <span id="optVotes2">0 votos</span>
+              </div>
+              <div class="option-voters" id="optVoters2"></div>
+            </div>
+            <div class="option-check" id="optCheck2" aria-hidden="true">✓</div>
+          </div>
+
+          <div class="option-tile opt-3" data-index="3">
+            <div class="option-marker">
+              <span class="option-shape" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><rect x="1.6" y="1.6" width="8.8" height="8.8" rx="1.4"/></svg></span>
+              <span class="option-letter">D</span>
+            </div>
+            <div class="option-body">
+              <div class="option-text" id="optText3"></div>
+              <div class="option-votes">
+                <div class="option-vote-bar"><div class="option-vote-fill" id="optBar3"></div></div>
+                <span id="optVotes3">0 votos</span>
+              </div>
+              <div class="option-voters" id="optVoters3"></div>
+            </div>
+            <div class="option-check" id="optCheck3" aria-hidden="true">✓</div>
+          </div>
+        </div>
+
+        <!-- Open Family-List Voting Board (shown instead of 4 options for family_list questions) -->
+        <div class="family-vote-board" id="familyVoteBoard" hidden></div>
+
+        <div class="funfact-box" id="funfactBox">
+          <div class="funfact-icon" aria-hidden="true"></div>
+          <div class="funfact-content">
+            <strong id="funfactLabel">Dato de sobremesa:</strong>
+            <span id="funfactText"></span>
+          </div>
+        </div>
+
+        <div class="host-bar">
+          <div class="host-bar-left">
+            <button type="button" class="btn-secondary" id="questionBackSetupBtn"><span data-hicon="home" data-size="16"></span> Menú principal</button>
+            <button type="button" class="btn-secondary" id="pauseBtn">Pausar reloj (P)</button>
+            <button type="button" class="btn-secondary" id="addTimeBtn">+10s</button>
+            <button type="button" class="btn-secondary" id="skipToNextBtn" hidden>Ir directo a siguiente</button>
+          </div>
+          <div class="host-bar-right">
+            <span class="shortcut-hint" id="shortcutHint">Espacio para avanzar</span>
+            <button type="button" class="btn-primary" id="revealNowBtn">Revelar respuesta</button>
+            <button type="button" class="btn-primary" id="showLeaderboardBtn" hidden>Ver ganador y marcador →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: WINNER BIG PHOTO + PHOTO-ONLY GENERAL SCOREBOARD -->
+    <section class="screen" id="screenLeaderboard" aria-label="Ganador de la ronda y marcador general">
+      <div class="winner-board-wrap">
+        <!-- Large Winner Spotlight Photo -->
+        <div class="winner-spotlight" id="winnerSpotlight"></div>
+
+        <!-- General Scoreboard with Participant Images instead of Names -->
+        <div class="general-board-section">
+          <div class="general-board-header">
+            <h2 id="leaderboardTitle">Marcador General</h2>
+            <span id="leaderboardSub">Pregunta 1 de 18</span>
+          </div>
+
+          <div class="photo-scoreboard" id="photoScoreboard"></div>
+        </div>
+
+        <div class="host-bar">
+          <div class="host-bar-left">
+            <button type="button" class="btn-secondary" id="lbBackSetupBtn"><span data-hicon="home" data-size="16"></span> Menú principal</button>
+            <button type="button" class="btn-secondary" id="lbPauseBtn">Pausar avance (P)</button>
+            <span class="shortcut-hint" id="lbAutoHint">Siguiente pregunta automática en 6s…</span>
+          </div>
+          <div class="host-bar-right">
+            <button type="button" class="btn-primary" id="nextQuestionBtn">Siguiente ahora →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: PODIUM FINAL -->
+    <section class="screen" id="screenPodium" aria-label="Podio final">
+      <div class="podium-wrap">
+        <div class="podium-confetti-layer" id="podiumConfetti" aria-hidden="true"></div>
+        <div class="section-heading">
+          <h2>¡Feliz Nochebuena! Podio Final</h2>
+          <p id="podiumSub">Gracias por jugar en familia</p>
+        </div>
+
+        <div class="podium-stage" id="podiumStage"></div>
+
+        <div class="awards-grid" id="awardsGrid"></div>
+
+        <div class="podium-rest" id="podiumRest"></div>
+
+        <div class="host-bar" style="width: 100%; max-width: 1040px; justify-content: center; gap: 14px;">
+          <button type="button" class="btn-secondary" id="podiumBackSetupBtn">Panel principal</button>
+          <button type="button" class="btn-secondary" id="restartLobbyBtn">Jugar otra vez</button>
+          <button type="button" class="btn-primary" id="switchOtherGameBtn">Cambiar de dinámica →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: PREPÁRENSE 3-2-1 -->
+    <section class="screen" id="screenGetReady" aria-label="Prepárense para la pregunta">
+      <div class="get-ready-wrap">
+        <div class="get-ready-card">
+          <div class="get-ready-top-pills">
+            <span class="get-ready-num" id="getReadyNum">Pregunta 1 de 18</span>
+            <span class="difficulty-pill diff-media" id="getReadyDifficulty">★★ Media · 1,000 pts</span>
+            <span class="double-badge" id="getReadyDoubleBadge" hidden>★ PUNTOS DOBLES ★</span>
+          </div>
+          <div class="get-ready-category" id="getReadyCategory">Cultura Familiar</div>
+          <h2 class="get-ready-title">¡Prepárense!</h2>
+          <div class="get-ready-countdown" id="getReadyCountdown">3</div>
+          <p class="get-ready-hint">Miren su celular · El primero en acertar se lleva el puntaje completo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: VIDEO EXPLICATIVO ANIMADO (CONSENSO FAMILIAR) -->
+    <section class="screen" id="screenIntro" aria-label="Video explicativo de Consenso Familiar">
+      <div class="intro-video-wrap">
+        <div class="intro-video-frame">
+          <div class="intro-video-topbar">
+            <span class="intro-video-badge" id="introSceneBadge">Video explicativo · 1 / 4</span>
+            <span class="intro-video-timer" id="introTimerText">Inicia en 14s…</span>
+          </div>
+
+          <div class="intro-visual-stage" id="introVisualStage"></div>
+
+          <div class="intro-copy-block">
+            <h2 class="intro-headline" id="introHeadline">¡Cómo se juega Consenso Familiar!</h2>
+            <p class="intro-subtitle" id="introSubtitle">Aquí no hay respuestas correctas ni incorrectas: gana quien piense como la mayoría de la familia.</p>
+          </div>
+
+          <div class="intro-chapters" id="introChapters" aria-hidden="true">
+            <span class="intro-dot active"></span>
+            <span class="intro-dot"></span>
+            <span class="intro-dot"></span>
+            <span class="intro-dot"></span>
+          </div>
+
+          <div class="intro-timeline-track">
+            <div class="intro-timeline-fill" id="introTimelineFill"></div>
+          </div>
+
+          <div class="intro-video-controls">
+            <button type="button" class="btn-secondary" id="introPauseBtn">Pausar video</button>
+            <button type="button" class="btn-primary" id="skipIntroBtn">Saltar e iniciar ahora →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live floating reactions layer -->
+  <div class="tv-reactions-layer" id="tvReactionsLayer" aria-hidden="true"></div>
+
+  <!-- Mid-game QR modal for late joiners -->
+  <div class="qr-modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="Código QR de la sala">
+    <div class="qr-modal-card">
+      <div class="qr-modal-header">
+        <h3>Únete a la partida</h3>
+        <button type="button" class="qr-modal-close" id="closeQrModalBtn" aria-label="Cerrar QR">✕</button>
+      </div>
+      <p class="qr-modal-sub">Escanea con la cámara de tu celular para entrar en cualquier momento:</p>
+      <div class="qr-modal-img-wrap">
+        <img id="qrModalImage" alt="Código QR de la sala" />
+      </div>
+      <div class="qr-modal-code-row">
+        <span>Código de sala:</span>
+        <strong id="qrModalCode">----</strong>
+      </div>
+      <div class="qr-modal-url" id="qrModalUrl">...</div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/question-art.js"></script>
+  <script src="/js/sound.js"></script>
+  <script src="/js/tv.js"></script>
+</body>
+</html>

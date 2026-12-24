@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Elige tu usuario · Nochebuena Trivia</title>
+  <meta name="description" content="Selecciona tu nombre en orden alfabético y vota desde tu celular con 4 botones grandes y Comodín x2." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/play.css" />
+</head>
+<body class="play-body">
+  <div class="palette-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="play-app">
+    <header class="play-topbar" id="playTopbar" hidden>
+      <div class="play-user">
+        <img class="top-photo" id="topPhoto" alt="" />
+        <span class="play-user-name" id="topName">Jugador</span>
+      </div>
+      <div class="play-topbar-right">
+        <span class="conn-pill is-online" id="connStatusPill" title="Estado de conexión">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="connStatusText">En línea</span>
+        </span>
+        <button type="button" class="large-text-btn" id="largeTextToggleBtn" aria-pressed="false" title="Agrandar texto">A+</button>
+        <div class="play-score-pill" id="topScore">0 pts</div>
+      </div>
+    </header>
+
+    <!-- STEP 1: ROOM CODE SCREEN (Propuesta 3B Mobile) -->
+    <main class="play-screen active" id="screenRoomCode">
+      <div class="join-wrap">
+        <div class="mobile-hero-banner">
+          <div class="join-brand-icon" id="joinBrandIcon" aria-hidden="true"></div>
+          <h1>Nochebuena Trivia</h1>
+          <p>Juego familiar en vivo · Ingresa el código de la TV</p>
+        </div>
+
+        <form class="join-form-card" id="roomCodeForm">
+          <div class="field-group">
+            <label class="field-label" for="roomCodeInput">Código de sala</label>
+            <input
+              id="roomCodeInput"
+              class="field-input code-input"
+              type="text"
+              maxlength="4"
+              autocomplete="off"
+              autocapitalize="characters"
+              placeholder="Ej. NAVI"
+              required
+            />
+          </div>
+
+          <div class="join-error" id="roomCodeError" role="alert"></div>
+
+          <button type="submit" class="btn-join btn-gold-cta" id="findRoomBtn">
+            Ver lista de usuarios →
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- STEP 2: ALPHABETICAL USER PICKER (Propuesta 3B Mobile) -->
+    <section class="play-screen" id="screenPicker" aria-label="Selección de usuario">
+      <div class="picker-wrap">
+        <div class="picker-header mobile-hero-banner compact">
+          <div class="picker-badges">
+            <span class="waiting-game-pill" id="pickerGamePill">Choque de Generaciones</span>
+            <span class="waiting-game-pill" id="pickerModePill">Todos contra todos</span>
+          </div>
+          <h1>Escoge tu usuario</h1>
+          <p>Orden alfabético · Los ocupados se marcan en vivo</p>
+        </div>
+
+        <div class="picker-card">
+          <div class="preset-family-confirm" id="presetFamilyConfirm" hidden>
+            <div class="preset-family-user">
+              <img id="presetFamilyPhoto" alt="" />
+              <div>
+                <strong id="presetFamilyName">Jugador</strong>
+                <small>Tu familia predeterminada por apellido (puedes cambiarla):</small>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="presetFamilySelect">¿Con qué familia juegas?</label>
+              <select id="presetFamilySelect" class="field-select"></select>
+            </div>
+            <div class="preset-family-actions">
+              <button type="button" class="btn-join btn-gold-cta" id="confirmPresetFamilyBtn">
+                Entrar con esta familia →
+              </button>
+              <button type="button" class="small-link-btn" id="cancelPresetFamilyBtn">
+                ← Elegir otro nombre
+              </button>
+            </div>
+          </div>
+
+          <div class="picker-list" id="pickerList" role="list">
+            <!-- Alphabetical preset users populated dynamically -->
+          </div>
+
+          <button type="button" class="other-user-toggle" id="toggleCustomUserBtn">
+            + Escribir otro usuario
+          </button>
+
+          <form class="custom-user-box" id="customUserForm" hidden>
+            <div class="field-group">
+              <label class="field-label" for="customNameInput">Nombre del nuevo usuario</label>
+              <input
+                id="customNameInput"
+                class="field-input"
+                type="text"
+                maxlength="24"
+                placeholder="Ej. Sofía Ramírez"
+                required
+              />
+            </div>
+
+            <div class="field-group" id="customFamilyGroup" hidden>
+              <label class="field-label" for="customFamilySelect">¿Con qué familia juegas?</label>
+              <select id="customFamilySelect" class="field-select"></select>
+            </div>
+
+            <button type="submit" class="btn-join btn-gold-cta" id="customJoinSubmitBtn">
+              Entrar como invitado →
+            </button>
+          </form>
+
+          <div class="join-error" id="pickerError" role="alert"></div>
+        </div>
+
+        <button type="button" class="small-link-btn" id="changeRoomBtn" style="align-self: center;">
+          Cambiar código de sala
+        </button>
+      </div>
+    </section>
+
+    <!-- WAITING IN LOBBY -->
+    <section class="play-screen" id="screenWaiting" aria-label="Esperando inicio">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="picker-badges">
+            <div class="waiting-game-pill" id="waitGamePill">Choque de Generaciones</div>
+            <div class="waiting-game-pill" id="waitModePill">Todos contra todos</div>
+          </div>
+          <img class="wait-photo" id="waitPhoto" alt="" />
+          <h2 class="status-title">¡Listo, <span id="waitName"></span>!</h2>
+          <div class="wait-family-box" id="waitFamilyBox" hidden>
+            <label for="waitFamilySelect">Tu equipo familiar (puedes cambiarlo):</label>
+            <select id="waitFamilySelect" class="field-select"></select>
+          </div>
+          <p class="status-desc" id="waitDesc">
+            Busca tu foto en la pantalla de la TV. Tendrás 4 botones grandes y 2 Comodines x2 para usar durante la partida.
+          </p>
+        </div>
+        <button type="button" class="small-link-btn" id="leaveRoomBtn">Cambiar de usuario</button>
+      </div>
+    </section>
+
+    <!-- ACTIVE 4-BUTTON PAD -->
+    <section class="play-screen" id="screenPad" aria-label="Botones de respuesta">
+      <div class="question-phone-header">
+        <span class="phone-q-meta" id="phoneQMeta">Pregunta 1 de 18</span>
+        <span class="phone-timer" id="phoneTimer">30s</span>
+      </div>
+
+      <div class="paused-banner" id="phonePausedBanner" hidden>
+        Reloj en pausa en la TV
+      </div>
+
+      <div class="phone-question-prompt" id="phoneQuestionPrompt">
+        <div class="phone-q-art" id="phoneQuestionArt" aria-hidden="true"></div>
+        <span class="phone-q-text" id="phoneQuestionText">Pregunta…</span>
+      </div>
+
+      <button type="button" class="powerup-btn" id="powerupBtn" aria-pressed="false">
+        Activar Comodín x2 (Te quedan 2)
+      </button>
+
+      <div class="pad-grid" id="padGrid">
+        <button type="button" class="pad-btn opt-0" data-opt="0" id="padBtn0">
+          <span class="pad-badge"><span class="inline-flex items-center"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="6,1.2 11.2,10.5 0.8,10.5"/></svg></span><span>A</span></span>
+          <span class="pad-label" id="padLabel0">Opción A</span>
+        </button>
+
+        <button type="button" class="pad-btn opt-1" data-opt="1" id="padBtn1">
+          <span class="pad-badge"><span class="inline-flex items-center"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="6,0.8 11.2,6 6,11.2 0.8,6"/></svg></span><span>B</span></span>
+          <span class="pad-label" id="padLabel1">Opción B</span>
+        </button>
+
+        <button type="button" class="pad-btn opt-2" data-opt="2" id="padBtn2">
+          <span class="pad-badge"><span class="inline-flex items-center"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/></svg></span><span>C</span></span>
+          <span class="pad-label" id="padLabel2">Opción C</span>
+        </button>
+
+        <button type="button" class="pad-btn opt-3" data-opt="3" id="padBtn3">
+          <span class="pad-badge"><span class="inline-flex items-center"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1.6" y="1.6" width="8.8" height="8.8" rx="1.4"/></svg></span><span>D</span></span>
+          <span class="pad-label" id="padLabel3">Opción D</span>
+        </button>
+      </div>
+
+      <div class="family-vote-list" id="familyVoteList" hidden aria-label="Lista de familiares para votar"></div>
+    </section>
+
+    <!-- ANSWER LOCKED -->
+    <section class="play-screen" id="screenLocked" aria-label="Respuesta enviada">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="status-big-emoji" id="lockedIcon"></div>
+          <h2 class="status-title">¡Voto enviado!</h2>
+          <div class="locked-x2-badge" id="lockedX2Badge" hidden>Comodín x2 activado</div>
+          <div class="chosen-pill opt-0" id="chosenPill">▲ A · Opción</div>
+          <p class="status-desc">
+            Esperando a que termine el reloj o voten los demás. ¡Mira la TV!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTION RESULT -->
+    <section class="play-screen" id="screenResult" aria-label="Resultado de la pregunta">
+      <div class="status-center">
+        <div class="result-card is-correct" id="resultCard">
+          <div class="status-big-emoji" id="resultEmoji"></div>
+          <h2 class="status-title" id="resultHeadline">¡Correcto!</h2>
+          <div class="result-points" id="resultPoints">+950 pts</div>
+          <div class="result-subnote" id="resultSubnote" hidden></div>
+          <div class="result-streak" id="resultStreak" hidden>Racha de 2 seguidas</div>
+          <div class="result-correct-answer" id="resultCorrectAnswer"></div>
+          <div class="rank-highlight" id="resultRank">Lugar #1 · 950 pts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLAINER VIDEO NOTICE ON MOBILE -->
+    <section class="play-screen" id="screenIntro" aria-label="Reglas en la TV">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="rank-highlight">Video explicativo en la TV</div>
+          <h2 class="status-title">¿Cómo se juega Consenso Familiar?</h2>
+          <p class="status-desc" style="text-align:left; line-height:1.5;">
+            1. En cada pregunta elige a un <strong>integrante de la familia</strong> de la lista.<br />
+            2. <strong>Gana la mayoría:</strong> entre más coincidan contigo, ¡más puntos sumas!<br />
+            3. Usa tus <strong>2 Comodines x2</strong> cuando estés seguro de quién ganará.
+          </p>
+          <div class="rank-highlight" id="phoneIntroTimer">Iniciando en 14s…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET READY 3-2-1 -->
+    <section class="play-screen" id="screenGetReady" aria-label="Prepárate para la pregunta">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="rank-highlight" id="phoneGetReadyMeta">Pregunta 1 · ★★ Media</div>
+          <h2 class="status-title">¡Prepárate!</h2>
+          <div class="get-ready-phone-num" id="phoneGetReadyNum">3</div>
+          <p class="status-desc">Pon tus dedos listos · El primero en acertar gana el puntaje completo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD / WINNER ON TV -->
+    <section class="play-screen" id="screenStandings" aria-label="Marcador en TV">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="status-big-emoji" id="standingsIcon"></div>
+          <h2 class="status-title">¡Mira al ganador en la TV!</h2>
+          <div class="rank-highlight" id="standingsRank">Lugar #1 de 5 · 1,800 pts</div>
+          <p class="status-desc">Prepárate, ya viene la siguiente pregunta…</p>
+          <div class="reaction-wrap">
+            <div class="reaction-label">Lanza una reacción a la TV</div>
+            <div class="reaction-bar" data-reaction-bar>
+              <button type="button" class="reaction-btn" data-react="trophy"><span data-micon="trophy"></span><span>¡Bravo!</span></button>
+              <button type="button" class="reaction-btn" data-react="crown"><span data-micon="crown"></span><span>¡Crack!</span></button>
+              <button type="button" class="reaction-btn" data-react="fire"><span data-micon="fire"></span><span>¡Fuego!</span></button>
+              <button type="button" class="reaction-btn" data-react="star"><span data-micon="star"></span><span>¡Wow!</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PODIUM FINAL -->
+    <section class="play-screen" id="screenFinal" aria-label="Fin del juego">
+      <div class="status-center">
+        <div class="status-card">
+          <div class="status-big-emoji" id="finalEmoji"></div>
+          <h2 class="status-title" id="finalTitle">¡Feliz Nochebuena!</h2>
+          <div class="rank-highlight" id="finalRank">Terminaste en #1 · 9,200 pts</div>
+          <p class="status-desc">
+            ¡Qué gran partida en familia! Quédate aquí si cambian de dinámica o juegan otra ronda.
+          </p>
+          <div class="reaction-wrap">
+            <div class="reaction-label">¡Celebra en la TV!</div>
+            <div class="reaction-bar" data-reaction-bar>
+              <button type="button" class="reaction-btn" data-react="trophy"><span data-micon="trophy"></span><span>¡Bravo!</span></button>
+              <button type="button" class="reaction-btn" data-react="crown"><span data-micon="crown"></span><span>¡Rey!</span></button>
+              <button type="button" class="reaction-btn" data-react="fire"><span data-micon="fire"></span><span>¡Fuego!</span></button>
+              <button type="button" class="reaction-btn" data-react="star"><span data-micon="star"></span><span>¡Salud!</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/question-art.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

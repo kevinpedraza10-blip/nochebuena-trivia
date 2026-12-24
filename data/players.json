@@ -1,0 +1,31 @@
+{
+  "families": [
+    { "id": "colorado", "name": "Familia Colorado", "color": "#C22E32", "icon": "🎄" },
+    { "id": "leon", "name": "Familia León", "color": "#1E5EA6", "icon": "⭐" },
+    { "id": "pedraza", "name": "Familia Pedraza", "color": "#1D7A55", "icon": "🪅" },
+    { "id": "mendiola", "name": "Familia Mendiola", "color": "#C67D12", "icon": "🔔" },
+    { "id": "invitados", "name": "Invitados Especiales", "color": "#7A3E65", "icon": "🎁" }
+  ],
+  "users": [
+    { "id": "adriana-soberano", "name": "Adriana Soberano", "familyId": "pedraza", "avatar": "🎁", "color": "#1D7A55" },
+    { "id": "alan-pedraza", "name": "Alan Pedraza", "familyId": "pedraza", "avatar": "🦌", "color": "#236B4E" },
+    { "id": "alejandro-pedraza", "name": "Alejandro Pedraza", "familyId": "pedraza", "avatar": "🎸", "color": "#195A40" },
+    { "id": "arturo-colorado", "name": "Arturo Colorado", "familyId": "colorado", "avatar": "🎅", "color": "#B8292F" },
+    { "id": "carlos-caballero", "name": "Carlos Caballero", "familyId": "leon", "avatar": "🎺", "color": "#27538C" },
+    { "id": "edgar-mendiola", "name": "Edgar Mendiola", "familyId": "mendiola", "avatar": "🔔", "color": "#B87412" },
+    { "id": "emanuel-mendiola", "name": "Emanuel Mendiola", "familyId": "mendiola", "avatar": "🦊", "color": "#A1620F" },
+    { "id": "fernanda-colorado", "name": "Fernanda Colorado", "familyId": "colorado", "avatar": "✨", "color": "#C93B41" },
+    { "id": "hugo-colorado", "name": "Hugo Colorado", "familyId": "colorado", "avatar": "🎄", "color": "#9B2026" },
+    { "id": "jose-hugo", "name": "Jose Hugo", "familyId": "colorado", "avatar": "🕯️", "color": "#A82A30" },
+    { "id": "karen-colorado", "name": "Karen Colorado", "familyId": "colorado", "avatar": "🍪", "color": "#D1463E" },
+    { "id": "kevin-pedraza", "name": "Kevin Pedraza", "familyId": "pedraza", "avatar": "🪅", "color": "#26855F" },
+    { "id": "lucy-hernandez", "name": "Lucy Hernandez", "familyId": "mendiola", "avatar": "🌻", "color": "#C9851C" },
+    { "id": "marcela-leon", "name": "Marcela León", "familyId": "leon", "avatar": "🎀", "color": "#2B6CB0" },
+    { "id": "marco-huerta", "name": "Marco Huerta", "familyId": "leon", "avatar": "🦉", "color": "#1C4F8A" },
+    { "id": "marco-leon", "name": "Marco León", "familyId": "leon", "avatar": "⭐", "color": "#1E5EA6" },
+    { "id": "mariana-leon", "name": "Mariana León", "familyId": "leon", "avatar": "🧣", "color": "#3474BA" },
+    { "id": "melisa-colorado", "name": "Melisa Colorado", "familyId": "colorado", "avatar": "🎀", "color": "#BA3238" },
+    { "id": "mirna-colorado", "name": "Mirna Colorado", "familyId": "colorado", "avatar": "🌟", "color": "#9E1F25" },
+    { "id": "tina-islas", "name": "Tina Islas", "familyId": "colorado", "avatar": "🎄", "color": "#8E2430" }
+  ]
+}

@@ -535,6 +535,22 @@ function getPublicFeudState(room, familyMap) {
   const activeFam = f.activeFamilyId ? familyMap.get(f.activeFamilyId) : null;
   const stealFam = f.stealingFamilyId ? familyMap.get(f.stealingFamilyId) : null;
 
+  const teamOrder = (f.faceoffPlayers || []).map((fp) => fp.familyId);
+  const activeTeamSlot = f.activeFamilyId ? Math.max(0, teamOrder.indexOf(f.activeFamilyId)) : 0;
+
+  let activeTeamMembers = [];
+  if (f.activeFamilyId) {
+    activeTeamMembers = Array.from(room.players.values())
+      .filter((p) => p.connected && (familyMap.has(p.familyId) ? p.familyId : 'invitados') === f.activeFamilyId)
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'))
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        photoUrl: p.photoUrl,
+        isCurrent: p.id === f.activePlayerId
+      }));
+  }
+
   return {
     roundNumber: f.roundNumber,
     totalRounds: f.totalRounds,
@@ -547,6 +563,9 @@ function getPublicFeudState(room, familyMap) {
     lastStrikeAt: f.lastStrikeAt,
     lastEvent: f.lastEvent,
     faceoffPlayers: f.faceoffPlayers,
+    teamOrder,
+    activeTeamSlot,
+    activeTeamMembers,
     controllingFamilyId: f.controllingFamilyId,
     controllingFamilyName: ctrlFam ? ctrlFam.name : null,
     stealingFamilyId: f.stealingFamilyId,

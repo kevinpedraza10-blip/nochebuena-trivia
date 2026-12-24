@@ -77,6 +77,7 @@
     lobbyTitle: document.getElementById('lobbyTitle'),
     lobbyDescription: document.getElementById('lobbyDescription'),
     rosterCount: document.getElementById('rosterCount'),
+    lobbyFeudBalance: document.getElementById('lobbyFeudBalance'),
     playerGrid: document.getElementById('playerGrid'),
     rosterEmpty: document.getElementById('rosterEmpty'),
     lobbyStartHint: document.getElementById('lobbyStartHint'),
@@ -269,37 +270,78 @@
     const gameIcon = icons.get(s.mode === 'feud' ? 'trophy' : s.mode === 'consensus' ? 'reindeer' : 'gift', 18);
     els.lobbyGameBadge.innerHTML = `${gameIcon} ${escapeHtml(s.gameTitle)}`;
     els.lobbyTeamBadge.innerHTML = s.teamMode === 'families' ? `${icons.get('santa', 16)} Por familias` : `${icons.get('stocking', 16)} Todos contra todos`;
-    els.lobbyTitle.textContent = 'Escojan su usuario en el celular';
-    els.lobbyDescription.textContent =
-      s.teamMode === 'families'
+    const isFeud = s.mode === 'feud';
+    const fb = s.feudBalance;
+
+    els.lobbyTitle.textContent = isFeud ? 'Formen 2 familias con los mismos integrantes' : 'Escojan su usuario en el celular';
+    els.lobbyDescription.textContent = isFeud
+      ? 'En 100 Mexicanos Dijeron compiten exactamente 2 familias con la misma cantidad de integrantes (ej. 4 vs 4, 5 vs 5). Cualquiera puede cambiar de familia para nivelar.'
+      : s.teamMode === 'families'
         ? 'Cada integrante elige su nombre de la lista alfabética (o escribe otro invitado) y suma puntos para su familia.'
         : 'Cada integrante elige su nombre de la lista alfabética (o escribe otro invitado). Los nombres ya tomados aparecen marcados como utilizados.';
+
+    if (els.lobbyFeudBalance) {
+      if (isFeud && fb) {
+        els.lobbyFeudBalance.hidden = false;
+        els.lobbyFeudBalance.className = `feud-balance-banner ${fb.valid ? 'is-valid' : 'is-invalid'}`;
+        const famsHtml = (fb.families || [])
+          .map(
+            (fam, idx) =>
+              `<span class="feud-bal-chip team-${idx % 2}">${escapeHtml(fam.familyName)}: <strong>${fam.count}</strong></span>`
+          )
+          .join('<span class="feud-bal-vs">VS</span>');
+        els.lobbyFeudBalance.innerHTML = `
+          <div class="feud-bal-row">${famsHtml || '<span class="feud-bal-chip">Sin equipos aún</span>'}</div>
+          <div class="feud-bal-msg">${fb.valid ? '✓ ' : '⚠ '}${escapeHtml(fb.reason)}</div>
+        `;
+      } else {
+        els.lobbyFeudBalance.hidden = true;
+      }
+    }
 
     const count = s.players.length;
     els.rosterCount.textContent = count === 1 ? '1 conectado' : `${count} conectados`;
     els.rosterEmpty.hidden = count > 0;
 
+    const allFamilies = s.families || [];
     els.playerGrid.innerHTML = s.players
       .map((p) => {
-        const famTag = s.teamMode === 'families' ? `<span class="player-chip-fam">${escapeHtml(p.familyName)}</span>` : '';
+        let famHtml = '';
+        if (isFeud && allFamilies.length > 0) {
+          const opts = allFamilies
+            .map((f) => `<option value="${escapeHtml(f.id)}" ${f.id === p.familyId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`)
+            .join('');
+          famHtml = `<select class="player-chip-fam-select" data-move-player="${escapeHtml(p.id)}" title="Cambiar de familia para nivelar equipos">${opts}</select>`;
+        } else if (s.teamMode === 'families') {
+          famHtml = `<span class="player-chip-fam">${escapeHtml(p.familyName)}</span>`;
+        }
         return `
           <div class="player-chip ${p.connected ? '' : 'offline'}">
             <img class="player-chip-photo" src="${escapeHtml(p.photoUrl)}" alt="${escapeHtml(p.name)}" />
             <span>${escapeHtml(p.name)}</span>
-            ${famTag}
+            ${famHtml}
             <button type="button" class="player-chip-kick" data-kick="${escapeHtml(p.id)}" title="Quitar de la sala">×</button>
           </div>
         `;
       })
       .join('');
 
-    els.startGameBtn.disabled = count === 0;
-    if (count === 0) {
-      els.lobbyStartHint.textContent = 'Se necesita al menos 1 usuario conectado para iniciar el juego.';
-      els.startGameBtn.textContent = 'Iniciar juego →';
+    if (isFeud) {
+      const canStart = Boolean(fb && fb.valid);
+      els.startGameBtn.disabled = !canStart;
+      els.lobbyStartHint.textContent = fb ? fb.reason : 'Se necesitan 2 familias niveladas para iniciar.';
+      els.startGameBtn.textContent = canStart
+        ? `Iniciar 100 Mexicanos (${fb.families[0].count} vs ${fb.families[1].count}) →`
+        : 'Nivela 2 familias iguales para iniciar';
     } else {
-      els.lobbyStartHint.textContent = 'Cada participante tendrá 4 botones grandes y 2 Comodines x2.';
-      els.startGameBtn.textContent = `Iniciar ${s.gameTitle} (${count}) →`;
+      els.startGameBtn.disabled = count === 0;
+      if (count === 0) {
+        els.lobbyStartHint.textContent = 'Se necesita al menos 1 usuario conectado para iniciar el juego.';
+        els.startGameBtn.textContent = 'Iniciar juego →';
+      } else {
+        els.lobbyStartHint.textContent = 'Cada participante tendrá 4 botones grandes y 2 Comodines x2.';
+        els.startGameBtn.textContent = `Iniciar ${s.gameTitle} (${count}) →`;
+      }
     }
   }
 
@@ -933,21 +975,22 @@
     // Turn Spotlight Card
     if (els.feudTurnCard) {
       const isSteal = f.subPhase === 'steal_turn';
-      els.feudTurnCard.className = `feud-turn-card ${isSteal ? 'is-steal' : ''}`;
+      const teamClass = f.activeFamilyId ? `is-team-${f.activeTeamSlot === 1 ? 1 : 0}` : '';
+      els.feudTurnCard.className = `feud-turn-card ${teamClass} ${isSteal ? 'is-steal' : ''}`;
 
       if (f.subPhase === 'faceoff_buzz') {
         const chips = (f.faceoffPlayers || [])
           .map(
-            (fp) => `
-            <div class="feud-faceoff-chip">
+            (fp, idx) => `
+            <div class="feud-faceoff-chip team-${idx % 2}">
               <img src="${escapeHtml(fp.photoUrl)}" alt="${escapeHtml(fp.playerName)}" />
               <span>${escapeHtml(fp.playerName.split(' ')[0])}</span>
-              <small style="color:#ffd65a;">${escapeHtml(fp.familyName)}</small>
+              <small>${escapeHtml(fp.familyName)}</small>
             </div>`
           )
-          .join('');
+          .join('<span class="feud-faceoff-vs">VS</span>');
         els.feudTurnCard.innerHTML = `
-          <span class="feud-turn-badge">Duelo al Botón</span>
+          <span class="feud-turn-badge">⚡ Duelo al Botón</span>
           <div class="feud-turn-name">¡Presionen ¡YO LA SÉ!!</div>
           <div class="feud-turn-sub">El primero en tocar el botón en su celular responde</div>
           <div class="feud-faceoff-avatars">${chips}</div>
@@ -961,15 +1004,30 @@
       } else if (f.activePlayer) {
         const badgeText =
           f.subPhase === 'faceoff_answer'
-            ? 'Responde en Duelo'
+            ? '⚡ GANÓ EL BOTÓN · RESPONDE'
             : f.subPhase === 'steal_turn'
-              ? '¡OPORTUNIDAD DE ROBO!'
-              : 'Turno en el Tablero';
+              ? '🚨 ¡OPORTUNIDAD DE ROBO!'
+              : '🎯 TURNO EN EL TABLERO';
+        const teamMembers = f.activeTeamMembers || [];
+        const queueHtml =
+          teamMembers.length > 1
+            ? `<div class="feud-turn-queue">${teamMembers
+                .map(
+                  (m) => `
+                <div class="feud-queue-chip ${m.isCurrent ? 'is-current' : ''}">
+                  <img src="${escapeHtml(m.photoUrl)}" alt="${escapeHtml(m.name)}" />
+                  <span>${escapeHtml(m.name.split(' ')[0])}</span>
+                </div>`
+                )
+                .join('')}</div>`
+            : '';
         els.feudTurnCard.innerHTML = `
+          <div class="feud-turn-team-banner">${escapeHtml(f.activeFamilyName || 'Equipo en turno')}</div>
           <span class="feud-turn-badge">${badgeText}</span>
           <img class="feud-turn-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
           <div class="feud-turn-name">${escapeHtml(f.activePlayer.name)}</div>
-          <div class="feud-turn-sub">${escapeHtml(f.activeFamilyName || '')} · Escribe tu respuesta en el celular</div>
+          <div class="feud-turn-sub">Escribe tu respuesta en tu celular ahora</div>
+          ${queueHtml}
         `;
       }
     }
@@ -1320,6 +1378,15 @@
     const btn = e.target.closest('[data-kick]');
     if (!btn) return;
     socket.emit('host:kick-player', { playerId: btn.dataset.kick });
+  });
+
+  els.playerGrid.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-move-player]');
+    if (!sel) return;
+    socket.emit('host:move-player-family', {
+      playerId: sel.dataset.movePlayer,
+      familyId: sel.value
+    });
   });
 
   els.startGameBtn.addEventListener('click', () => {

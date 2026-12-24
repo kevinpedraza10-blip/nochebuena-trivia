@@ -18,18 +18,31 @@ const INITIAL_POWERUPS = 2;
 const PLAYER_PHOTOS_DIR = path.join(__dirname, 'public', 'img', 'players');
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+      if (/\.(html|js|css)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
+      }
+    }
+  })
+);
 
 // Routes
 app.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'public', 'tv.html'));
 });
 
 app.get('/tv', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'public', 'tv.html'));
 });
 
 app.get('/play', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'public', 'play.html'));
 });
 
@@ -743,6 +756,64 @@ function getPublicQuestion(q, index, total, room = null) {
   };
 }
 
+function getFeudTeamBalance(room) {
+  const buckets = new Map();
+  for (const p of room.players.values()) {
+    if (!p.connected) continue;
+    const fid = FAMILY_MAP.has(p.familyId) ? p.familyId : 'invitados';
+    if (!buckets.has(fid)) {
+      const fam = FAMILY_MAP.get(fid);
+      buckets.set(fid, {
+        familyId: fid,
+        familyName: fam ? fam.name : 'Invitados',
+        count: 0,
+        members: []
+      });
+    }
+    const b = buckets.get(fid);
+    b.count += 1;
+    b.members.push({ id: p.id, name: p.name, photoUrl: p.photoUrl });
+  }
+
+  const activeFamilies = Array.from(buckets.values()).sort(
+    (a, b) => b.count - a.count || a.familyName.localeCompare(b.familyName, 'es')
+  );
+
+  let valid = false;
+  let reason = '';
+  let summary = '';
+
+  if (activeFamilies.length === 0) {
+    reason = 'Esperando a que se unan exactamente 2 familias con el mismo número de integrantes.';
+  } else if (activeFamilies.length === 1) {
+    const f0 = activeFamilies[0];
+    summary = `${f0.familyName} (${f0.count}) vs Falta 2.ª familia (0)`;
+    reason = `Solo hay 1 familia (${f0.familyName}: ${f0.count}). En 100 Mexicanos Dijeron deben jugar exactamente 2 familias con la misma cantidad (ej. ${f0.count} vs ${f0.count}).`;
+  } else if (activeFamilies.length > 2) {
+    const names = activeFamilies.map((f) => `${f.familyName} (${f.count})`).join(', ');
+    summary = `${activeFamilies.length} familias activas · Solo pueden jugar 2`;
+    reason = `Hay ${activeFamilies.length} familias (${names}). En 100 Mexicanos Dijeron solo juegan 2 familias entre sí; alguien puede cambiarse de familia desde su celular o desde la TV para quedar 2 equipos iguales.`;
+  } else {
+    const [f0, f1] = activeFamilies;
+    summary = `${f0.familyName} (${f0.count}) vs ${f1.familyName} (${f1.count})`;
+    if (f0.count === f1.count && f0.count >= 1) {
+      valid = true;
+      reason = `¡Equipos nivelados (${f0.count} vs ${f1.count})! Listos para iniciar 100 Mexicanos Dijeron.`;
+    } else {
+      const diff = Math.abs(f0.count - f1.count);
+      reason = `Equipos disparejos (${f0.familyName}: ${f0.count} vs ${f1.familyName}: ${f1.count}). Falta nivelar por ${diff} integrante${diff === 1 ? '' : 's'} para quedar iguales (ej. ${f0.count} vs ${f0.count} o ${f1.count} vs ${f1.count}).`;
+    }
+  }
+
+  return {
+    valid,
+    reason,
+    summary,
+    activeFamilyCount: activeFamilies.length,
+    families: activeFamilies
+  };
+}
+
 function getTvState(room) {
   const pack = GAME_PACKS[room.gameId];
   const activeQuestions = getActiveQuestions(room);
@@ -776,6 +847,7 @@ function getTvState(room) {
     serverNow: Date.now(),
     players,
     familyStandings,
+    feudBalance: room.mode === 'feud' ? getFeudTeamBalance(room) : null,
     answeredCount: room.answers.size,
     connectedCount,
     question: currentQ ? getPublicQuestion(currentQ, room.currentIndex, activeQuestions.length, room) : null,
@@ -805,6 +877,7 @@ function getPlayerState(room, playerId) {
     mode: room.mode,
     teamMode: room.teamMode,
     families: PLAYERS_CONFIG.families,
+    feudBalance: room.mode === 'feud' ? getFeudTeamBalance(room) : null,
     gameTitle: pack.title,
     gameSubtitle: pack.subtitle,
     phase: room.phase,
@@ -1557,10 +1630,29 @@ io.on('connection', (socket) => {
     );
   }
 
+  socket.on('host:move-player-family', ({ playerId, familyId } = {}) => {
+    const room = rooms.get(socket.data.roomCode);
+    if (!room || room.hostSocketId !== socket.id) return;
+    if (!['setup', 'lobby'].includes(room.phase)) return;
+    if (!FAMILY_MAP.has(familyId)) return;
+    const player = room.players.get(playerId);
+    if (!player) return;
+    player.familyId = familyId;
+    broadcastState(room);
+  });
+
   socket.on('host:start-game', () => {
     const room = rooms.get(socket.data.roomCode);
     if (!room || room.hostSocketId !== socket.id) return;
     if (room.players.size === 0) return;
+
+    if (room.mode === 'feud') {
+      const balance = getFeudTeamBalance(room);
+      if (!balance.valid) {
+        broadcastState(room);
+        return;
+      }
+    }
 
     for (const player of room.players.values()) {
       resetPlayerStatsForGame(player);
@@ -2058,7 +2150,7 @@ io.on('connection', (socket) => {
     const room = rooms.get(socket.data.roomCode);
     const playerId = socket.data.playerId;
     if (!room || !playerId || !room.hostSocketId) return;
-    if (!['reveal', 'leaderboard', 'podium', 'lobby'].includes(room.phase)) return;
+    if (!['reveal', 'leaderboard', 'podium', 'lobby', 'feud'].includes(room.phase)) return;
     const allowed = ['trophy', 'crown', 'fire', 'star'];
     if (!allowed.includes(icon)) return;
     const player = room.players.get(playerId);

@@ -63,6 +63,7 @@
     waitModePill: document.getElementById('waitModePill'),
     waitPhoto: document.getElementById('waitPhoto'),
     waitName: document.getElementById('waitName'),
+    waitFeudBalance: document.getElementById('waitFeudBalance'),
     waitFamilyBox: document.getElementById('waitFamilyBox'),
     waitFamilySelect: document.getElementById('waitFamilySelect'),
     waitDesc: document.getElementById('waitDesc'),
@@ -411,6 +412,17 @@
     `;
   }
 
+  function buildMiniStrikesHtml(strikes) {
+    const count = Number(strikes) || 0;
+    return `
+      <div class="feud-mini-strikes" aria-label="${count} de 3 strikes">
+        ${[0, 1, 2]
+          .map((i) => `<span class="feud-mini-x ${i < count ? 'is-on' : ''}">✕</span>`)
+          .join('')}
+      </div>
+    `;
+  }
+
   function renderFeudScreen(s) {
     const f = s.feud;
     if (!f || !els.phoneFeudStage) return;
@@ -418,12 +430,13 @@
     const potTotal = (f.pot || 0) * (f.multiplier || 1);
     const multTag = f.multiplier > 1 ? ` · ×${f.multiplier}` : '';
     if (els.phoneFeudMeta) {
-      els.phoneFeudMeta.textContent = `Ronda ${f.roundNumber}/${f.totalRounds}${multTag} · Bolsa: ${potTotal} pts · Strikes: ${f.strikes}/3`;
+      els.phoneFeudMeta.textContent = `Ronda ${f.roundNumber}/${f.totalRounds}${multTag} · Bolsa: ${potTotal} pts`;
     }
     if (els.phoneFeudQuestion) {
       els.phoneFeudQuestion.textContent = f.question || '';
     }
 
+    const myFamId = s.player.familyId;
     const isMyTurnToAnswer =
       ['faceoff_answer', 'play_turn', 'steal_turn'].includes(f.subPhase) &&
       f.activePlayer &&
@@ -436,25 +449,27 @@
 
     const turnKey = `${f.roundNumber}:${f.subPhase}:${f.activePlayer ? f.activePlayer.id : 'none'}:${f.turnEndsAt || 0}:${f.strikes}:${f.pot}`;
 
+    // STATE 1: IT IS MY TURN TO ANSWER!
     if (isMyTurnToAnswer) {
-      // Never wipe the input while the active player is typing during the exact same turn
       const inputTurnKey = `input:${f.roundNumber}:${f.subPhase}:${f.activePlayer.id}:${f.turnEndsAt || 0}`;
       if (lastFeudTurnKey !== inputTurnKey) {
         lastFeudTurnKey = inputTurnKey;
         const isSteal = f.subPhase === 'steal_turn';
         const isFaceoff = f.subPhase === 'faceoff_answer';
-        const badgeText = isSteal
-          ? '¡ROBO DE PUNTOS! · 1 sola oportunidad'
+        const roleBanner = isSteal
+          ? '⚡ ¡ROBO DE PUNTOS — TE TOCA A TI! ⚡'
           : isFaceoff
-            ? '¡GANASTE EL BOTÓN! · Responde ahora'
-            : `¡ES TU TURNO! · ${f.activeFamilyName || ''}`;
+            ? '⚡ ¡GANASTE EL BOTÓN — RESPONDE AHORA! ⚡'
+            : '★ ¡ES TU TURNO! ★';
         const subHint = isSteal
-          ? `Si aciertas una respuesta oculta, tu familia se roba los ${potTotal} pts.`
+          ? `Si aciertas 1 respuesta oculta, tu familia se roba los ${potTotal} pts.`
           : 'Escribe tu respuesta (no importan acentos ni mayúsculas):';
 
         els.phoneFeudStage.innerHTML = `
-          <div class="feud-answer-card ${isSteal ? 'is-steal' : ''}">
-            <div class="feud-turn-badge">${escapeHtml(badgeText)}</div>
+          <div class="feud-answer-card ${isSteal ? 'feud-state-steal-me is-steal' : 'feud-state-my-turn'}">
+            <div class="feud-role-banner">${escapeHtml(roleBanner)}</div>
+            <img class="feud-turn-mini-photo" src="${escapeHtml(s.player.photoUrl)}" alt="${escapeHtml(s.player.name)}" />
+            ${buildMiniStrikesHtml(f.strikes)}
             <p class="status-desc" style="margin: 0; font-size: 0.9rem;">${escapeHtml(subHint)}</p>
             <form id="feudAnswerForm" class="feud-answer-form" autocomplete="off">
               <input
@@ -474,7 +489,7 @@
           </div>
         `;
         if (navigator.vibrate) {
-          try { navigator.vibrate([60, 40, 60]); } catch (e) {}
+          try { navigator.vibrate([80, 40, 80]); } catch (e) {}
         }
         const inp = document.getElementById('feudAnswerInput');
         if (inp) {
@@ -498,35 +513,39 @@
     if (f.subPhase === 'faceoff_buzz') {
       if (isMyFaceoffBuzz) {
         if (navigator.vibrate) {
-          try { navigator.vibrate([50, 30, 50]); } catch (e) {}
+          try { navigator.vibrate([60, 30, 60]); } catch (e) {}
         }
         els.phoneFeudStage.innerHTML = `
-          <div class="feud-buzz-wrap">
-            <div class="feud-turn-badge">¡DUELO AL BOTÓN! · Representas a tu familia</div>
+          <div class="feud-buzz-wrap feud-state-my-turn">
+            <div class="feud-role-banner">⚡ ¡DUELO AL BOTÓN — TE TOCA! ⚡</div>
             <button type="button" class="feud-buzz-btn" id="feudBuzzBtn">¡YO LA SÉ!</button>
-            <p class="status-desc" style="margin: 0;">Toca el botón primero para responder y ganar el control del tablero.</p>
+            <p class="status-desc" style="margin: 0;">Tócalo primero para responder y ganar el control del tablero.</p>
           </div>
         `;
       } else {
+        const myFamRep = (f.faceoffPlayers || []).find((fp) => fp.familyId === myFamId);
         const repsText = (f.faceoffPlayers || [])
           .map((fp) => `${fp.playerName} (${fp.familyName})`)
           .join(' vs ');
         els.phoneFeudStage.innerHTML = `
-          <div class="status-card">
-            <div class="rank-highlight">Duelo al botón en la TV</div>
-            <h2 class="status-title">¡Échale porras a tu familia!</h2>
+          <div class="status-card feud-state-my-family">
+            <div class="feud-role-banner">🤝 DUELO AL BOTÓN · TU FAMILIA COMPITE</div>
+            ${myFamRep ? `<img class="wait-photo" src="${escapeHtml(myFamRep.photoUrl)}" alt="${escapeHtml(myFamRep.playerName)}" />` : ''}
+            <h2 class="status-title">${myFamRep ? `¡Vamos, ${escapeHtml(myFamRep.playerName.split(' ')[0])}!` : '¡Échale porras a tu familia!'}</h2>
             <p class="status-desc">${escapeHtml(repsText || 'Los representantes están listos en el botón.')}</p>
             ${buildFeudReactionsHtml('Anima en la TV')}
           </div>
         `;
       }
     } else if (f.subPhase === 'round_end') {
+      const iWon = f.winnerFamilyId === myFamId;
       const award = f.finalAward || potTotal;
       const winText = f.winnerFamilyName
         ? `¡${f.winnerFamilyName} ganó +${award.toLocaleString('es-MX')} pts!`
         : 'Ronda terminada';
       els.phoneFeudStage.innerHTML = `
-        <div class="status-card">
+        <div class="status-card ${iWon ? 'feud-state-my-family' : 'feud-state-rival'}">
+          <div class="feud-role-banner">${iWon ? '🏆 ¡GANÓ TU FAMILIA!' : '📢 RONDA TERMINADA'}</div>
           <div class="status-big-emoji">${hIcons ? hIcons.get('trophy', 48) : ''}</div>
           <h2 class="status-title">${escapeHtml(winText)}</h2>
           <p class="status-desc">Mira las respuestas faltantes en la TV · Ya viene la siguiente ronda.</p>
@@ -534,21 +553,49 @@
         </div>
       `;
     } else if (f.activePlayer) {
+      const isSameFamily = f.activeFamilyId === myFamId;
       const isSteal = f.subPhase === 'steal_turn';
-      const titleLine = isSteal
-        ? `¡Robo en curso! Responde ${f.activePlayer.name}`
-        : `Turno de ${f.activePlayer.name}`;
-      const famLine = f.activeFamilyName ? `Equipo: ${f.activeFamilyName}` : '';
-      const lastEvt = f.lastEvent && f.lastEvent.text ? `<div class="rank-highlight">${escapeHtml(f.lastEvent.text)}</div>` : '';
-      els.phoneFeudStage.innerHTML = `
-        <div class="status-card">
-          <img class="wait-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
-          <h2 class="status-title">${escapeHtml(titleLine)}</h2>
-          ${famLine ? `<p class="status-desc" style="margin: 0;">${escapeHtml(famLine)}</p>` : ''}
-          ${lastEvt}
-          ${buildFeudReactionsHtml('Reacciona en la TV')}
-        </div>
-      `;
+      const lastEvt =
+        f.lastEvent && f.lastEvent.text
+          ? `<div class="rank-highlight">${escapeHtml(f.lastEvent.text)}</div>`
+          : '';
+
+      if (isSameFamily) {
+        // STATE 2: MY FAMILY'S TURN (teammate answering)
+        const roleBanner = isSteal
+          ? `⚡ ¡TU FAMILIA INTENTA ROBAR! · ${f.activeFamilyName || ''}`
+          : `🤝 TURNO DE TU FAMILIA · ${f.activeFamilyName || ''}`;
+        els.phoneFeudStage.innerHTML = `
+          <div class="status-card feud-state-my-family">
+            <div class="feud-role-banner">${escapeHtml(roleBanner)}</div>
+            <img class="wait-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
+            <h2 class="status-title">Responde ${escapeHtml(f.activePlayer.name)}</h2>
+            ${buildMiniStrikesHtml(f.strikes)}
+            <p class="status-desc" style="margin: 0;">¡Es de tu mismo equipo! Ayúdale a pensar una buena respuesta.</p>
+            ${lastEvt}
+            ${buildFeudReactionsHtml('Anima a tu familia')}
+          </div>
+        `;
+      } else {
+        // STATE 3: RIVAL FAMILY'S TURN
+        const roleBanner = isSteal
+          ? `🚨 ¡LA FAMILIA RIVAL INTENTA ROBAR!`
+          : `⚔️ TURNO DE LA FAMILIA RIVAL · ${f.activeFamilyName || ''}`;
+        const rivalSub = isSteal
+          ? '¡Crucen los dedos! Si fallan, ustedes conservan toda la Bolsa.'
+          : '¡Atentos! Si juntan 3 Strikes (✕✕✕), su familia podrá ROBAR toda la Bolsa.';
+        els.phoneFeudStage.innerHTML = `
+          <div class="status-card feud-state-rival">
+            <div class="feud-role-banner">${escapeHtml(roleBanner)}</div>
+            <img class="wait-photo" src="${escapeHtml(f.activePlayer.photoUrl)}" alt="${escapeHtml(f.activePlayer.name)}" />
+            <h2 class="status-title">Responde ${escapeHtml(f.activePlayer.name)}</h2>
+            ${buildMiniStrikesHtml(f.strikes)}
+            <p class="status-desc" style="margin: 0;">${escapeHtml(rivalSub)}</p>
+            ${lastEvt}
+            ${buildFeudReactionsHtml('Reacciona en la TV')}
+          </div>
+        `;
+      }
     } else {
       els.phoneFeudStage.innerHTML = `
         <div class="status-card">
@@ -585,6 +632,20 @@
       els.waitPhoto.src = s.player.photoUrl;
       els.waitPhoto.alt = s.player.name;
       els.waitName.textContent = s.player.name;
+
+      if (els.waitFeudBalance) {
+        if (s.mode === 'feud' && s.feudBalance) {
+          els.waitFeudBalance.hidden = false;
+          els.waitFeudBalance.className = `phone-feud-balance ${s.feudBalance.valid ? 'is-valid' : 'is-invalid'}`;
+          els.waitFeudBalance.innerHTML = `
+            <strong>${escapeHtml(s.feudBalance.summary || 'Balance de 2 familias')}</strong>
+            <span>${s.feudBalance.valid ? '✓ ' : '⚠ '}${escapeHtml(s.feudBalance.reason)}</span>
+          `;
+        } else {
+          els.waitFeudBalance.hidden = true;
+        }
+      }
+
       if (els.waitFamilyBox && els.waitFamilySelect) {
         const showFamSwitch = s.teamMode === 'families' && Array.isArray(s.families) && s.families.length > 0;
         els.waitFamilyBox.hidden = !showFamSwitch;
@@ -600,7 +661,7 @@
           'El anfitrión está terminando de configurar la dinámica en la TV. ¡En un momento empezamos!';
       } else if (s.mode === 'feud') {
         els.waitDesc.textContent =
-          'Busca tu foto en la TV. En 100 Mexicanos Dijeron jugarán por familias: duelo al botón, turnos rotativos y robo de puntos.';
+          'En 100 Mexicanos Dijeron compiten exactamente 2 familias con los mismos integrantes. Si hace falta nivelar, cambia tu familia arriba.';
       } else {
         els.waitDesc.textContent =
           'Busca tu foto en la TV. Tendrás 4 botones grandes y 2 Comodines x2 para usar durante el juego.';

@@ -3472,3 +3472,161 @@ body.is-setup .tv-main {
   cursor: not-allowed;
   pointer-events: none;
 }
+
+/* ===== 100 MEXICANOS: 2-FAMILY BALANCE & VISUAL TURN QUEUE ===== */
+.feud-balance-banner {
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid rgba(255, 214, 90, 0.45);
+  background: rgba(255, 248, 232, 0.92);
+}
+
+.feud-balance-banner.is-valid {
+  border-color: #16a34a;
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(255, 250, 240, 0.96));
+}
+
+.feud-balance-banner.is-invalid {
+  border-color: #d97706;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(255, 248, 235, 0.96));
+}
+
+.feud-bal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feud-bal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #14532d;
+}
+
+.feud-bal-chip.team-0 {
+  background: linear-gradient(135deg, #0f5c41, #15803d);
+}
+
+.feud-bal-chip.team-1 {
+  background: linear-gradient(135deg, #9b1b26, #c81d25);
+}
+
+.feud-bal-vs {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: #8b1e24;
+  font-size: 0.9rem;
+}
+
+.feud-bal-msg {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2b1d17;
+}
+
+.player-chip-fam-select {
+  appearance: auto;
+  border: 1px solid rgba(20, 83, 45, 0.25);
+  border-radius: 999px;
+  background: #fff9ec;
+  color: #14532d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.feud-turn-card.is-team-0 {
+  border-color: #34d399;
+  background: linear-gradient(155deg, rgba(16, 120, 72, 0.52), rgba(10, 46, 33, 0.85));
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.28);
+}
+
+.feud-turn-card.is-team-1 {
+  border-color: #fb7185;
+  background: linear-gradient(155deg, rgba(175, 24, 42, 0.56), rgba(66, 10, 18, 0.86));
+  box-shadow: 0 0 28px rgba(244, 63, 94, 0.3);
+}
+
+.feud-turn-card.is-steal {
+  border-color: #ffd65a !important;
+  background: linear-gradient(155deg, rgba(220, 38, 38, 0.72), rgba(127, 29, 29, 0.92)) !important;
+  box-shadow: 0 0 36px rgba(255, 214, 90, 0.45) !important;
+}
+
+.feud-turn-team-banner {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.32);
+  color: #ffd65a;
+}
+
+.feud-faceoff-vs {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: #ffd65a;
+  align-self: center;
+}
+
+.feud-faceoff-chip.team-0 img {
+  border-color: #34d399;
+}
+
+.feud-faceoff-chip.team-1 img {
+  border-color: #fb7185;
+}
+
+.feud-turn-queue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.feud-queue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.feud-queue-chip img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 999px;
+}
+
+.feud-queue-chip.is-current {
+  background: #ffd65a;
+  border-color: #fff;
+  color: #3a1204;
+  transform: scale(1.08);
+  box-shadow: 0 0 14px rgba(255, 214, 90, 0.6);
+}

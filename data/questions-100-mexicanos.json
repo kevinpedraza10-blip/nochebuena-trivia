@@ -313,63 +313,67 @@
     },
     {
       "id": "mx-06",
-      "category": "Recalentado",
-      "question": "¿Cómo se disfruta mejor el recalentado del 25 de diciembre?",
+      "category": "Tradición Navideña",
+      "question": "Menciona una figura que va en el Nacimiento navideño",
       "answers": [
         {
-          "text": "En torta o bolillo",
+          "text": "Niño Dios",
           "points": 36,
           "synonyms": [
-            "torta",
-            "bolillo",
-            "pan",
-            "telera",
-            "sandwich"
+            "nino dios",
+            "niño",
+            "jesus",
+            "bebe jesus",
+            "niño jesus",
+            "el niño"
           ]
         },
         {
-          "text": "En pijama viendo películas",
+          "text": "Virgen María",
           "points": 24,
           "synonyms": [
-            "pijama",
-            "peliculas",
-            "sillon",
-            "acostado",
-            "tele",
-            "tv"
+            "maria",
+            "virgen",
+            "la virgen",
+            "virgen maria"
           ]
         },
         {
-          "text": "Con toda la familia otra vez",
+          "text": "San José",
           "points": 18,
           "synonyms": [
-            "familia",
-            "juntos",
-            "reunidos",
-            "platicando",
-            "sobremesa"
+            "jose",
+            "san jose",
+            "pepe"
           ]
         },
         {
-          "text": "Con refresco o ponche",
+          "text": "Reyes Magos",
           "points": 13,
           "synonyms": [
-            "refresco",
-            "coca",
-            "ponche",
-            "cafe",
-            "chocolate"
+            "reyes",
+            "melchor",
+            "gaspar",
+            "baltazar",
+            "los reyes",
+            "reyes magos"
           ]
         },
         {
-          "text": "En tacos o tostadas",
+          "text": "Animales / Pastores / Ángel",
           "points": 9,
           "synonyms": [
-            "tacos",
-            "taco",
-            "tortilla",
-            "tostadas",
-            "plato"
+            "burro",
+            "buey",
+            "vaca",
+            "borrego",
+            "borregos",
+            "oveja",
+            "pastor",
+            "pastores",
+            "angel",
+            "estrella",
+            "mula"
           ]
         }
       ]
@@ -489,62 +493,56 @@
     },
     {
       "id": "mx-09",
-      "category": "Sobremesa",
-      "question": "¿Qué frase típica dice una mamá o abuelita mexicana en la cena?",
+      "category": "Bebidas Mexicanas",
+      "question": "Menciona un sabor clásico de agua fresca en México",
       "answers": [
         {
-          "text": "Sírvete más / Come bien",
-          "points": 34,
+          "text": "Horchata",
+          "points": 38,
           "synonyms": [
-            "sirvete",
-            "come",
-            "mas comida",
-            "otro plato",
-            "flaco",
-            "no has comido"
+            "horchata",
+            "orchata",
+            "arroz"
           ]
         },
         {
-          "text": "Tápate que hace frío",
-          "points": 24,
+          "text": "Jamaica",
+          "points": 28,
           "synonyms": [
-            "tapate",
-            "sueter",
-            "chamarra",
-            "frio",
-            "enfermar"
+            "jamaica",
+            "flor de jamaica"
           ]
         },
         {
-          "text": "Deja el celular",
-          "points": 18,
+          "text": "Limón (con chía)",
+          "points": 16,
           "synonyms": [
-            "celular",
-            "telefono",
-            "pantalla",
-            "suelta el cel"
+            "limon",
+            "limonada",
+            "limon con chia",
+            "chia"
           ]
         },
         {
-          "text": "Llévate recalentado / Tupper",
-          "points": 14,
+          "text": "Tamarindo",
+          "points": 11,
           "synonyms": [
-            "recalentado",
-            "tupper",
-            "toper",
-            "llevate",
-            "para tu casa"
+            "tamarindo"
           ]
         },
         {
-          "text": "Ayuden a recoger",
-          "points": 10,
+          "text": "Sandía, melón o piña",
+          "points": 7,
           "synonyms": [
-            "recoger",
-            "trastes",
-            "lavar",
-            "mesa",
-            "ayudar"
+            "sandia",
+            "melon",
+            "pina",
+            "piña",
+            "mango",
+            "guayaba",
+            "fresa",
+            "pepino",
+            "naranja"
           ]
         }
       ]
@@ -789,62 +787,57 @@
     },
     {
       "id": "mx-14",
-      "category": "Día de Reyes",
-      "question": "¿Qué pasa cuando te sale el muñequito en la Rosca de Reyes?",
+      "category": "Viajes en México",
+      "question": "Menciona un destino de playa famoso en México",
       "answers": [
         {
-          "text": "Pagas los tamales el 2 de febrero",
-          "points": 44,
+          "text": "Cancún",
+          "points": 38,
           "synonyms": [
-            "tamales",
-            "candelaria",
-            "febrero",
-            "pagar",
-            "invitar"
+            "cancun",
+            "riviera maya",
+            "quintana roo"
           ]
         },
         {
-          "text": "Intentas esconderlo o negarlo",
-          "points": 22,
+          "text": "Acapulco",
+          "points": 26,
           "synonyms": [
-            "esconder",
-            "esconderlo",
-            "ocultar",
-            "tragar",
-            "negar",
-            "mentir"
+            "acapulco",
+            "aca"
           ]
         },
         {
-          "text": "Todos se ríen y te señalan",
-          "points": 15,
+          "text": "Puerto Vallarta",
+          "points": 16,
           "synonyms": [
-            "rien",
-            "risa",
-            "burla",
-            "señalan",
-            "aplauden",
-            "festejan"
+            "vallarta",
+            "puerto vallarta"
           ]
         },
         {
-          "text": "Te toca también el atole",
-          "points": 11,
+          "text": "Mazatlán",
+          "points": 12,
           "synonyms": [
-            "atole",
-            "champurrado",
-            "chocolate",
-            "bebida"
+            "mazatlan",
+            "maza"
           ]
         },
         {
-          "text": "Te da buena suerte / bendición",
+          "text": "Los Cabos / Playa del Carmen",
           "points": 8,
           "synonyms": [
-            "suerte",
-            "bendicion",
-            "padrino",
-            "vestir al niño"
+            "cabos",
+            "los cabos",
+            "cabo",
+            "cabo san lucas",
+            "playa del carmen",
+            "huatulco",
+            "ixtapa",
+            "zihuatanejo",
+            "veracruz",
+            "tulum",
+            "puerto escondido"
           ]
         }
       ]
@@ -918,66 +911,61 @@
     {
       "id": "mx-16",
       "category": "Deportes",
-      "question": "¿Qué hace un mexicano cuando juega la Selección en el Mundial?",
+      "question": "Menciona un deporte muy popular en México",
       "answers": [
         {
-          "text": "Gritar los goles y festejar",
-          "points": 34,
+          "text": "Fútbol",
+          "points": 44,
           "synonyms": [
-            "gritar",
-            "gol",
-            "goles",
-            "festejar",
-            "celebrar",
-            "angel"
+            "futbol",
+            "fut",
+            "soccer",
+            "fútbol",
+            "balompie"
           ]
         },
         {
-          "text": "Ponerse la playera verde",
-          "points": 24,
+          "text": "Boxeo",
+          "points": 22,
           "synonyms": [
-            "playera",
-            "camiseta",
-            "jersey",
-            "verde",
-            "bandera"
+            "box",
+            "boxeo"
           ]
         },
         {
-          "text": "Reunirse con botana y carne asada",
-          "points": 20,
+          "text": "Béisbol",
+          "points": 15,
           "synonyms": [
-            "botana",
-            "carne asada",
-            "comida",
-            "cerveza",
-            "chelas",
-            "reunion",
-            "amigos"
+            "beisbol",
+            "beis",
+            "baseball",
+            "béisbol"
           ]
         },
         {
-          "text": "Regañar al árbitro o al técnico",
-          "points": 13,
+          "text": "Lucha libre",
+          "points": 11,
           "synonyms": [
-            "arbitro",
-            "regañar",
-            "enojarse",
-            "gritarle a la tele",
-            "director tecnico",
-            "entrenador"
+            "lucha",
+            "lucha libre",
+            "luchas"
           ]
         },
         {
-          "text": "Sufrir y comerse las uñas",
-          "points": 9,
+          "text": "Básquetbol / Fórmula 1 / Americano",
+          "points": 8,
           "synonyms": [
-            "sufrir",
-            "nervios",
-            "rezar",
-            "llorar",
-            "uñas",
-            "estres"
+            "basquetbol",
+            "basquet",
+            "basketball",
+            "baloncesto",
+            "formula 1",
+            "f1",
+            "americano",
+            "futbol americano",
+            "voleibol",
+            "tenis",
+            "natacion"
           ]
         }
       ]
@@ -1296,196 +1284,192 @@
     },
     {
       "id": "mx-22",
-      "category": "Casa Mexicana",
-      "question": "Menciona algo que SIEMPRE encuentras en una casa mexicana",
+      "category": "Antojitos",
+      "question": "Menciona un ingrediente que le pones a tus tacos",
       "answers": [
         {
-          "text": "Bote de yogurt con frijoles o salsa",
+          "text": "Limón",
           "points": 34,
           "synonyms": [
-            "yogurt",
-            "frijoles",
-            "crema",
-            "bote",
-            "tupper",
-            "refri",
-            "salsa"
+            "limon",
+            "limones",
+            "jugo de limon"
           ]
         },
         {
-          "text": "Lata de galletas con hilos y agujas",
-          "points": 26,
+          "text": "Salsa",
+          "points": 28,
           "synonyms": [
-            "galletas",
-            "lata",
-            "hilos",
-            "agujas",
-            "costura",
-            "costurero"
+            "salsa",
+            "salsa verde",
+            "salsa roja",
+            "chile",
+            "picante",
+            "habanero"
           ]
         },
         {
-          "text": "Bolsa llena de bolsas de plástico",
-          "points": 18,
+          "text": "Cilantro",
+          "points": 16,
           "synonyms": [
-            "bolsa",
-            "bolsas",
-            "plastico",
-            "super"
+            "cilantro",
+            "verdura"
           ]
         },
         {
-          "text": "Cobija de tigre",
+          "text": "Cebolla",
           "points": 13,
           "synonyms": [
-            "cobija",
-            "tigre",
-            "san marcos"
+            "cebolla",
+            "cebollita",
+            "cebolla morada"
           ]
         },
         {
-          "text": "Vaporub / Vitacilina / Fotos familiares",
+          "text": "Sal / Guacamole / Rábanos",
           "points": 9,
           "synonyms": [
-            "vaporub",
-            "vitacilina",
-            "fotos",
-            "santo",
-            "virgen",
-            "molcajete",
-            "tortillero"
+            "sal",
+            "guacamole",
+            "aguacate",
+            "rabano",
+            "rabanos",
+            "pina",
+            "piña",
+            "nopales",
+            "papas",
+            "pico de gallo"
           ]
         }
       ]
     },
     {
       "id": "mx-23",
-      "category": "Supermercado",
-      "question": "¿Qué es lo que SIEMPRE se te olvida comprar cuando vas al súper?",
+      "category": "Vacaciones",
+      "question": "Menciona algo que llevas a la playa",
       "answers": [
         {
-          "text": "Lo único por lo que ibas",
-          "points": 30,
+          "text": "Traje de baño",
+          "points": 34,
           "synonyms": [
-            "por lo que iba",
-            "lo principal",
-            "lo mas importante",
-            "todo"
+            "traje de bano",
+            "traje de baño",
+            "bikini",
+            "short",
+            "bermuda",
+            "banador",
+            "traje"
           ]
         },
         {
-          "text": "Papel de baño o servilletas",
-          "points": 24,
+          "text": "Bloqueador solar",
+          "points": 26,
           "synonyms": [
-            "papel",
-            "baño",
-            "higienico",
-            "servilletas",
-            "rollo"
+            "bloqueador",
+            "protector",
+            "protector solar",
+            "bronceador",
+            "crema"
           ]
         },
         {
-          "text": "Leche, huevo o pan",
-          "points": 20,
+          "text": "Toalla",
+          "points": 18,
           "synonyms": [
-            "leche",
-            "huevo",
-            "huevos",
-            "pan",
-            "tortillas"
+            "toalla",
+            "toallas"
           ]
         },
         {
-          "text": "Limones, cilantro o cebolla",
-          "points": 15,
+          "text": "Lentes de sol",
+          "points": 13,
           "synonyms": [
-            "limon",
-            "limones",
-            "cilantro",
-            "cebolla",
-            "jitomate",
-            "chile",
-            "ajo",
-            "sal"
+            "lentes",
+            "gafas",
+            "lentes de sol",
+            "gafas de sol"
           ]
         },
         {
-          "text": "Bolsas reutilizables",
-          "points": 11,
+          "text": "Sandalias / Sombrilla / Gorra",
+          "points": 9,
           "synonyms": [
-            "bolsas",
-            "bolsa",
-            "hielo",
-            "jabon",
-            "pasta",
-            "aceite"
+            "sandalias",
+            "chanclas",
+            "huaraches",
+            "sombrilla",
+            "gorra",
+            "sombrero",
+            "hielera",
+            "pelota",
+            "silla"
           ]
         }
       ]
     },
     {
       "id": "mx-24",
-      "category": "Nochebuena",
-      "question": "¿Qué es lo más bonito de celebrar la Nochebuena en familia?",
+      "category": "Televisión Mexicana",
+      "question": "Menciona un personaje de El Chavo del 8",
       "answers": [
         {
-          "text": "Estar todos juntos y reunidos",
-          "points": 42,
+          "text": "El Chavo",
+          "points": 34,
           "synonyms": [
-            "juntos",
-            "reunidos",
-            "familia",
-            "union",
-            "convivir",
-            "vernos",
-            "compañia"
+            "chavo",
+            "el chavo",
+            "chavito",
+            "chespirito"
           ]
         },
         {
-          "text": "La cena y la comida rica",
-          "points": 22,
+          "text": "Don Ramón",
+          "points": 26,
           "synonyms": [
-            "cena",
-            "comida",
-            "cenar",
-            "comer",
-            "ponche"
+            "don ramon",
+            "ramon",
+            "rondamon",
+            "monchito"
           ]
         },
         {
-          "text": "Las risas, pláticas y juegos",
-          "points": 16,
+          "text": "Quico",
+          "points": 18,
           "synonyms": [
-            "risas",
-            "platicar",
-            "juegos",
-            "diversion",
-            "reir",
-            "sobremesa",
-            "anecdotas"
+            "quico",
+            "kiko",
+            "federico"
           ]
         },
         {
-          "text": "Los abrazos y buenos deseos",
-          "points": 12,
+          "text": "La Chilindrina",
+          "points": 13,
           "synonyms": [
-            "abrazos",
-            "amor",
-            "cariño",
-            "brindis",
-            "salud",
-            "paz"
+            "chilindrina",
+            "la chilindrina",
+            "chili"
           ]
         },
         {
-          "text": "Los regalos y la emoción de los niños",
-          "points": 8,
+          "text": "Doña Florinda / Prof. Jirafales / Sr. Barriga",
+          "points": 9,
           "synonyms": [
-            "regalos",
-            "intercambio",
-            "niños",
-            "sorpresas",
-            "recuerdos"
+            "dona florinda",
+            "florinda",
+            "jirafales",
+            "profesor jirafales",
+            "maestro longaniza",
+            "senor barriga",
+            "sr barriga",
+            "barriga",
+            "nono",
+            "ñoño",
+            "bruja del 71",
+            "dona clotilde",
+            "clotilde",
+            "godinez",
+            "jaimito",
+            "popis"
           ]
         }
       ]

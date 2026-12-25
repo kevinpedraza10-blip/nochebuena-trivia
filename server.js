@@ -69,6 +69,7 @@ function loadPlayersConfig() {
 }
 
 const FeudEngine = require('./feud-engine');
+const { GUEST_AVATARS, GUEST_AVATAR_MAP } = require('./guest-avatars');
 
 const GAME_PACKS = {
   'choque-generaciones': loadQuestionPack('questions-generaciones.json', 'trivia'),
@@ -131,6 +132,16 @@ function getPhotoUrl(id, name, color, avatar) {
   });
   return `/api/photo/${encodeURIComponent(id)}?${qs.toString()}`;
 }
+
+// Serve festive SVG avatar for custom guest users
+app.get('/api/guest-avatar/:id', (req, res) => {
+  const id = String(req.params.id || '').toLowerCase();
+  const item = GUEST_AVATAR_MAP.get(id);
+  if (!item) return res.status(404).end();
+  res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.send(item.svg);
+});
 
 // Serve real photo if present in public/img/players/<id>.(jpg|png|webp), else generate crisp portrait SVG
 app.get('/api/photo/:id', (req, res) => {
@@ -526,9 +537,13 @@ function getFamilyStandings(room) {
 
 function getRoomRosterPayload(room) {
   const takenPresetIds = new Set();
+  const takenAvatarIds = new Set();
   for (const p of room.players.values()) {
     if (p.presetId && p.connected) {
       takenPresetIds.add(p.presetId);
+    }
+    if (p.guestAvatarId && p.connected) {
+      takenAvatarIds.add(p.guestAvatarId);
     }
   }
 
@@ -542,6 +557,12 @@ function getRoomRosterPayload(room) {
     gameTitle: pack.title,
     gameSubtitle: pack.subtitle,
     families: PLAYERS_CONFIG.families,
+    guestAvatars: GUEST_AVATARS.map((a) => ({
+      id: a.id,
+      label: a.label,
+      photoUrl: `/api/guest-avatar/${encodeURIComponent(a.id)}`,
+      taken: takenAvatarIds.has(a.id)
+    })),
     users: PLAYERS_CONFIG.users.map((u) => {
       const fam = FAMILY_MAP.get(u.familyId) || { name: 'Invitados', color: '#7A3E65', icon: '🎁' };
       return {
@@ -1888,7 +1909,7 @@ io.on('connection', (socket) => {
   });
 
   // PLAYER joins via preset alphabetical user OR custom name
-  socket.on('player:join', ({ roomCode, presetId, customName, name, familyId, playerId } = {}, callback) => {
+  socket.on('player:join', ({ roomCode, presetId, customName, name, familyId, guestAvatarId, playerId } = {}, callback) => {
     const code = String(roomCode || '').trim().toUpperCase();
     const room = rooms.get(code);
     if (!room) {
@@ -2026,12 +2047,43 @@ io.on('connection', (socket) => {
     const color = FALLBACK_COLORS[room.players.size % FALLBACK_COLORS.length];
     const chosenFamilyId = FAMILY_MAP.has(familyId) ? familyId : 'invitados';
 
+    const takenAvatarIds = new Set();
+    for (const p of room.players.values()) {
+      if (p.guestAvatarId && p.connected) {
+        takenAvatarIds.add(p.guestAvatarId);
+      }
+    }
+
+    let resolvedAvatarId = null;
+    if (guestAvatarId) {
+      const cleanAvId = String(guestAvatarId).trim().toLowerCase();
+      if (!GUEST_AVATAR_MAP.has(cleanAvId)) {
+        if (typeof callback === 'function') {
+          callback({ ok: false, error: 'Avatar no válido. Elige uno de la lista.' });
+        }
+        return;
+      }
+      if (takenAvatarIds.has(cleanAvId)) {
+        if (typeof callback === 'function') {
+          callback({ ok: false, error: 'Ese avatar ya fue elegido por otro invitado. Escoge otro disponible.' });
+        }
+        return;
+      }
+      resolvedAvatarId = cleanAvId;
+    } else {
+      const firstFree = GUEST_AVATARS.find((a) => !takenAvatarIds.has(a.id));
+      if (firstFree) resolvedAvatarId = firstFree.id;
+    }
+
     const player = {
       id: newId,
       presetId: null,
+      guestAvatarId: resolvedAvatarId,
       name: cleanName,
       avatar: '🎁',
-      photoUrl: getPhotoUrl(newId, cleanName, color, '🎁'),
+      photoUrl: resolvedAvatarId
+        ? `/api/guest-avatar/${encodeURIComponent(resolvedAvatarId)}`
+        : getPhotoUrl(newId, cleanName, color, '🎁'),
       familyId: chosenFamilyId,
       socketId: socket.id,
       connected: true,

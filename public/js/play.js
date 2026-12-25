@@ -53,6 +53,7 @@
     toggleCustomUserBtn: document.getElementById('toggleCustomUserBtn'),
     customUserForm: document.getElementById('customUserForm'),
     customNameInput: document.getElementById('customNameInput'),
+    customAvatarGrid: document.getElementById('customAvatarGrid'),
     customFamilyGroup: document.getElementById('customFamilyGroup'),
     customFamilySelect: document.getElementById('customFamilySelect'),
     customJoinSubmitBtn: document.getElementById('customJoinSubmitBtn'),
@@ -222,6 +223,40 @@
               ${famLine}
             </div>
             ${statusHtml}
+          </button>
+        `;
+      })
+      .join('');
+
+    renderGuestAvatars(roster.guestAvatars || []);
+  }
+
+  let selectedGuestAvatarId = null;
+
+  function renderGuestAvatars(avatars) {
+    if (!els.customAvatarGrid) return;
+    const list = Array.isArray(avatars) ? avatars : [];
+    const selectedStillFree = list.some((a) => a.id === selectedGuestAvatarId && !a.taken);
+    if (!selectedStillFree) {
+      const firstFree = list.find((a) => !a.taken);
+      selectedGuestAvatarId = firstFree ? firstFree.id : null;
+    }
+
+    els.customAvatarGrid.innerHTML = list
+      .map((a) => {
+        const isSelected = !a.taken && a.id === selectedGuestAvatarId;
+        return `
+          <button
+            type="button"
+            class="guest-avatar-btn ${isSelected ? 'is-selected' : ''} ${a.taken ? 'is-taken' : ''}"
+            data-guest-avatar="${escapeHtml(a.id)}"
+            role="radio"
+            aria-checked="${isSelected ? 'true' : 'false'}"
+            ${a.taken ? 'disabled' : ''}
+          >
+            ${a.taken ? '<span class="guest-avatar-taken-tag">Usado</span>' : ''}
+            <img src="${escapeHtml(a.photoUrl)}" alt="${escapeHtml(a.label)}" />
+            <span>${escapeHtml(a.label)}</span>
           </button>
         `;
       })
@@ -990,6 +1025,18 @@
     }
   });
 
+  // Pick guest avatar
+  if (els.customAvatarGrid) {
+    els.customAvatarGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-guest-avatar]');
+      if (!btn || btn.disabled) return;
+      selectedGuestAvatarId = btn.dataset.guestAvatar;
+      if (currentRoster && currentRoster.guestAvatars) {
+        renderGuestAvatars(currentRoster.guestAvatars);
+      }
+    });
+  }
+
   // Submit custom user
   els.customUserForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -998,9 +1045,15 @@
       els.pickerError.textContent = 'Escribe el nombre del invitado.';
       return;
     }
+    const hasFreeAvatars = currentRoster && Array.isArray(currentRoster.guestAvatars) && currentRoster.guestAvatars.some((a) => !a.taken);
+    if (hasFreeAvatars && !selectedGuestAvatarId) {
+      els.pickerError.textContent = 'Elige uno de los avatares disponibles.';
+      return;
+    }
     attemptJoin({
       roomCode: currentRoomCode,
       customName,
+      guestAvatarId: selectedGuestAvatarId || undefined,
       familyId: els.customFamilySelect.value || 'invitados'
     });
   });
